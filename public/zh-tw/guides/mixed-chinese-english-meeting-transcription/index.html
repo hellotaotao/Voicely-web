@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中英夾雜的會議怎麼轉逐字稿？語音模型實測與 App 選擇 | Voicely</title>
+    <meta
+      name="description"
+      content="為什麼中英夾雜的錄音容易轉錯、漏字或整段被翻成一種語言？我們在公開的中英混說語料上實測千問 Qwen3-ASR 與 SenseVoice 的錯誤率，並整理 iPhone 和 Mac 上能處理混說的 App。"
+    />
+    <link rel="canonical" href="https://voicely.taotao.au/zh-tw/guides/mixed-chinese-english-meeting-transcription" />
+    <link rel="stylesheet" href="/legal.css" />
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav-bar" aria-label="主要導覽">
+        <a class="brand" href="/" aria-label="Voicely 首頁">
+          <span class="brand-mark">◖</span>
+          Voicely
+        </a>
+        <div class="nav-links">
+          <a href="/zh-tw/guides/iphone-offline-meeting-transcription">iPhone 離線逐字稿</a>
+          <a href="/zh-tw/compare/voicely-vs-iphone-voice-memos">語音備忘錄比較</a>
+          <a href="/">首頁</a>
+        </div>
+      </nav>
+
+      <article class="document article">
+        <p class="eyebrow">教學</p>
+        <h1>中英夾雜的會議怎麼轉逐字稿？</h1>
+        <p class="lede">
+          「這個 feature 下個 sprint 再 review」——台灣的會議很少只講一種語言。很多轉寫工具遇到這種句子會漏掉英文、把英文寫成同音中文，或把整段翻成同一種語言。差別主要在語音模型怎麼決定「現在講的是哪種語言」。這篇說明原因、附上我們在公開語料上的實測數字，並整理能處理混說的 App。其中 Voicely 是我們做的。
+        </p>
+        <p class="meta">實測於 2026 年 11 月；各 App 資訊於 2026 年 12 月 1 日查證。</p>
+
+        <section class="content-block">
+          <h2>為什麼混說容易轉錯</h2>
+          <p>
+            不少語音模型會先替一段音訊判斷「這是哪種語言」，再照那個語言寫出文字。判斷的單位越大，混說就越吃虧：
+          </p>
+          <ul>
+            <li><strong>Whisper</strong> 依每段約 30 秒的音訊判斷語言，有些 App 甚至整段錄音只判斷一次。判成中文時，英文詞常被寫成同音字或直接漏掉。Aiko（使用 Whisper）的常見問題就寫明，混用多種語言的音訊處理得「不可靠」。</li>
+            <li><strong>SenseVoice</strong> 每一段只給一個語言標籤。我們的測試裡，混說片段被判成英文時，中文大量遺失（數字見下方）。</li>
+            <li><strong>千問 Qwen3-ASR</strong> 是大型語言模型架構的語音模型，按講出來的語言逐字寫出，中英文可以出現在同一句裡。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>實測：同一份混說語料，三個模型的錯誤率</h2>
+          <p>
+            測試資料是 ASCEND，香港科技大學公開的中英混說對話語料，取其中 136 分鐘、切成 322 片，三個模型用完全相同的切片。<strong>錯誤率</strong>是把模型輸出改成正確答案所需的增刪改次數，除以正確答案的字詞數（中文按字、英文按詞），<strong>越低越好</strong>。模型都用官方版本，在 M4 Mac 上執行。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>模型</th>
+                  <th>純中文片段</th>
+                  <th>純英文片段</th>
+                  <th>中英混說片段</th>
+                  <th>全部</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>千問 Qwen3-ASR 1.7B</td>
+                  <td>7.46%</td>
+                  <td>18.81%</td>
+                  <td>11.10%</td>
+                  <td>10.30%</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>千問 Qwen3-ASR 0.6B（Voicely 使用）</td>
+                  <td>8.23%</td>
+                  <td>20.52%</td>
+                  <td>12.42%</td>
+                  <td>11.42%</td>
+                </tr>
+                <tr>
+                  <td>SenseVoice Small（帶標點模式）</td>
+                  <td>8.97%</td>
+                  <td>23.35%</td>
+                  <td>16.14%</td>
+                  <td>13.69%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>差距集中在混說。</strong>純中文三者相差不到一個百分點；混說片段 SenseVoice 的錯誤率比千問 0.6B 高約三成（16.14% 對 12.42%）。</li>
+            <li><strong>原因是語言判錯。</strong>139 片混說裡，SenseVoice 把 20 片判成英文，這 20 片的錯誤率約 30%，正確答案裡 556 個漢字只寫出約 400 個；千問 0.6B 寫出 536 個。</li>
+            <li><strong>大模型更準，但更慢、更吃記憶體。</strong>1.7B 比 0.6B 少約一成錯誤，但速度約慢三倍（實時的 8.3 倍對 24.4 倍），記憶體約 3.5 GB 對 2.2 GB。</li>
+            <li><strong>限制：</strong>ASCEND 是香港口音的普通話混英文對話，不是台灣口音，也不是會議錄音；Whisper 沒有列入這次測試。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>能處理中英夾雜的 App</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>在哪裡轉寫</th>
+                  <th>混說用的模型</th>
+                  <th>備註</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-ours">
+                  <td>Voicely（我們做的）</td>
+                  <td>iPhone、iPad、Mac 本機</td>
+                  <td>千問 0.6B，所有裝置相同；英文和歐洲語言的段落另交給 Parakeet Ultra</td>
+                  <td>免費；邊錄邊轉、標示說話者；可顯示繁體（台灣）</td>
+                </tr>
+                <tr>
+                  <td>Whisper Notes</td>
+                  <td>iPhone、iPad、Mac 本機</td>
+                  <td>iPhone 上可選 SenseVoice 或 Whisper；Mac 上另有千問 1.7B（測試版，建議 16 GB 記憶體）</td>
+                  <td>US$7.99；模型要自己選、需在 App 內下載</td>
+                </tr>
+                <tr>
+                  <td>雅婷逐字稿</td>
+                  <td>雲端（錄音上傳）</td>
+                  <td>未公開</td>
+                  <td>App Store 頁面列出中英夾雜與台語；只有 iPhone</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Voicely 的語言選項請選<strong>「中文和其他語言」</strong>，中英混說都交給千問處理，遇到整段英文時再交給 Parakeet Ultra，它在英文上錯得更少：在 AMI 英文會議語料上，用一支放在會議室中的麥克風錄音，Parakeet Ultra 的詞錯誤率是 23.43%，千問 0.6B 是 28.62%。千問輸出的是簡體字，到「設定」的「中文字形」選<strong>繁體（台灣）</strong>，顯示、複製和分享的文字都會是繁體。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>台語和粵語呢？</h2>
+          <p>
+            千問 Qwen3-ASR 的官方模型說明列出 22 種中文方言，包括粵語和閩南語，Voicely 選「中文和其他語言」時會用到它。不過我們還沒有用台語錄音實測過，閩南語的訓練資料也未必是台灣腔，台語比例高的會議建議先錄一段試試。雅婷逐字稿的 App Store 頁面則明確列出台語，雖然它在雲端轉寫。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>錄音時能做的事</h2>
+          <ul>
+            <li><strong>專有名詞和產品名最容易錯</strong>，不管哪個模型。會後用搜尋找出來統一修正，比逐句校對快。</li>
+            <li><strong>很短的插話（不到三秒）錯得最多。</strong>我們的測試裡，這類短句錯誤率約 19%，整體約 12%，跟怎麼切音訊無關。</li>
+            <li><strong>手機離講者近一點</strong>，比換模型更能降低錯誤率。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>延伸閱讀</h2>
+          <ul>
+            <li><a href="/zh-tw/guides/iphone-offline-meeting-transcription">用 iPhone 離線把會議錄音轉成逐字稿</a></li>
+            <li><a href="/zh-tw/compare/voicely-vs-iphone-voice-memos">iPhone 語音備忘錄的逐字稿夠用嗎？</a></li>
+            <li><a href="/compare/voicely-vs-whisper-notes">Voicely 與 Whisper Notes 比較（英文）</a></li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>關於 Voicely</h2>
+          <p>
+            Voicely 在 iPhone、iPad 和 Mac 上把會議錄音轉成逐字稿，中英夾雜也能轉，錄音時就標出說話者。免費、不用帳號，錄音不會上傳。
+          </p>
+          <div class="button-row">
+            <a class="button-link" href="https://apps.apple.com/tw/app/id6746871154">在 App Store 免費下載</a>
+            <a class="button-link secondary" href="/">認識 Voicely</a>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer-links">
+        <a href="/">首頁</a>
+        <a href="/zh-tw/guides/iphone-offline-meeting-transcription">iPhone 離線逐字稿</a>
+        <a href="/zh-tw/compare/voicely-vs-iphone-voice-memos">語音備忘錄比較</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy Policy</a>
+      </footer>
+    </main>
+  </body>
+</html>

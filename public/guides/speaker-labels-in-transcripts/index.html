@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Tell Who Said What in a Meeting Transcript (Speaker Labels) | Voicely</title>
+    <meta
+      name="description"
+      content="How speaker labels (diarization) work, which iPhone and Mac transcription apps offer them, where they go wrong, and how to record a meeting so each speaker is labeled correctly."
+    />
+    <link rel="canonical" href="https://voicely.taotao.au/guides/speaker-labels-in-transcripts" />
+    <link rel="stylesheet" href="/legal.css" />
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="Voicely home">
+          <span class="brand-mark">◖</span>
+          Voicely
+        </a>
+        <div class="nav-links">
+          <a href="/compare/transcription-apps">Compare apps</a>
+          <a href="/support">Support</a>
+          <a href="/">Home</a>
+        </div>
+      </nav>
+
+      <article class="document article">
+        <p class="eyebrow">Guide</p>
+        <h1>How to tell who said what in a meeting transcript</h1>
+        <p class="lede">
+          A transcript without speakers is a wall of text: you can see what was decided but not who agreed to it. Speaker labels fix that by marking each passage with the person who said it. This guide explains how apps produce those labels, which iPhone and Mac apps offer them, and how to record so they come out right. Voicely, one of the apps mentioned, is made by us.
+        </p>
+        <p class="meta">App details from each developer's website and App Store listing, checked December 1, 2026.</p>
+
+        <section class="content-block">
+          <h2>Two different jobs: separating voices and naming them</h2>
+          <p>
+            <strong>Speaker diarization</strong> answers "who spoke when" without knowing anyone's name. A model listens to the recording, notices when the voice changes, and groups passages by voice: Speaker 1, Speaker 2, Speaker 3. Every app that offers speaker labels does this part.
+          </p>
+          <p>
+            <strong>Speaker identification</strong> puts real names on those groups. Either you rename Speaker 1 to "Maria" yourself, or the app recognizes a voice it has learned before, as Otter does once you tag someone. Naming automatically across meetings means keeping a profile of each person's voice, which is one reason it is mostly found in cloud services with accounts.
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>Which apps offer speaker labels</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>Where it runs</th>
+                  <th>Speaker labels</th>
+                  <th>When</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Otter</td>
+                  <td>Cloud</td>
+                  <td>Yes, identified by name once tagged</td>
+                  <td>During and after the meeting</td>
+                </tr>
+                <tr>
+                  <td>MacWhisper</td>
+                  <td>Mac</td>
+                  <td>Yes, automatic speaker recognition</td>
+                  <td>When transcribing</td>
+                </tr>
+                <tr>
+                  <td>Whisper Notes</td>
+                  <td>iPhone, iPad, Mac</td>
+                  <td>Yes, up to 8 speakers</td>
+                  <td>On demand, after recording</td>
+                </tr>
+                <tr>
+                  <td>Aiko</td>
+                  <td>iPhone, iPad, Mac</td>
+                  <td>No</td>
+                  <td>—</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Voicely (ours)</td>
+                  <td>iPhone, iPad, Mac</td>
+                  <td>Yes, numbered; rename them in the note</td>
+                  <td>While recording, and for imported files</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Apple's documentation for Voice Memos and Notes transcripts does not mention speaker labels. If you need them, use one of the apps above.
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>Labeling while recording vs afterward</h2>
+          <p>
+            Labeling a finished recording is easier for the model: it can hear the whole meeting before deciding how many people there are. Labeling live means deciding as the meeting goes, with only a few seconds of what comes next.
+          </p>
+          <p>
+            Voicely labels live with Nemotron 3, a speaker model that estimates, for every 10 milliseconds of audio, how likely each voice is to be speaking. As each slice of audio is transcribed, it goes to whoever was speaking during it, and Voicely cuts slices where the speaker changes so one passage rarely mixes two people. The result is that the transcript you read during the meeting already shows the turns. Other apps run the speaker step on the finished file, which takes an extra pass but lets you choose when to spend the time.
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>Where speaker labels go wrong</h2>
+          <ul>
+            <li><strong>Short interjections.</strong> "Right", "yes, exactly", a two-second question. These are hard for both the speech model and the speaker model. In our tests on recorded conversations, turns shorter than three seconds had an error rate of about 19%, against about 12% overall, however the audio was cut.</li>
+            <li><strong>People talking over each other.</strong> Overlap is less common than it feels: in four real conversations we measured, two or more people spoke at once only 0.5% to 4% of the time. But those moments are where labels and words both suffer.</li>
+            <li><strong>One person split in two.</strong> A speaker who moves away from the microphone, or changes tone sharply, can show up as a new speaker. Rename both labels to the same name to merge them by eye.</li>
+            <li><strong>Distance.</strong> A quiet voice at the far end of a long table gives the model little to work with. Similar-sounding voices at the same distance are the hardest case.</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>How to record for good speaker labels</h2>
+          <ol>
+            <li><strong>Put the device in the middle,</strong> not in front of the loudest person. Equal distance gives every voice a similar level.</li>
+            <li><strong>Ask people to say their name at the start.</strong> It takes ten seconds and makes renaming the labels afterward trivial.</li>
+            <li><strong>For video calls,</strong> capture the call's audio directly if your app supports it, or play the call through speakers rather than headphones so the microphone hears everyone.</li>
+            <li><strong>Avoid background talk and music</strong> near the device. A second conversation in the room becomes a second set of speakers.</li>
+            <li><strong>Check the first minutes.</strong> With an app that labels live, glance at the transcript after the first exchanges. If two people come out as one, move the device closer to the quieter one.</li>
+          </ol>
+        </section>
+
+        <section class="content-block">
+          <h2>Related</h2>
+          <ul>
+            <li><a href="/compare/voicely-vs-whisper-notes">Voicely vs Whisper Notes</a></li>
+            <li><a href="/compare/voicely-vs-otter">Voicely vs Otter</a></li>
+            <li><a href="/guides/transcribe-meetings-on-mac-locally">How to transcribe meeting recordings locally on a Mac</a></li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>About Voicely</h2>
+          <p>
+            Voicely records meetings and transcribes them on your iPhone, iPad or Mac, labeling who is speaking as the transcript comes in. Free, no account, no servers.
+          </p>
+          <div class="button-row">
+            <a class="button-link" href="https://apps.apple.com/app/id6746871154">Get it free on the App Store</a>
+            <a class="button-link secondary" href="/">About Voicely</a>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer-links">
+        <a href="/">Home</a>
+        <a href="/compare/transcription-apps">Compare transcription apps</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy Policy</a>
+      </footer>
+    </main>
+  </body>
+</html>

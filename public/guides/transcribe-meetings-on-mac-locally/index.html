@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Transcribe Meeting Recordings Locally on a Mac | Voicely</title>
+    <meta
+      name="description"
+      content="Apps that transcribe meetings on your Mac without uploading audio: MacWhisper, Whisper Notes, Aiko and Voicely compared, plus how to record a video call, what hardware you need, and how fast it runs."
+    />
+    <link rel="canonical" href="https://voicely.taotao.au/guides/transcribe-meetings-on-mac-locally" />
+    <link rel="stylesheet" href="/legal.css" />
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="Voicely home">
+          <span class="brand-mark">◖</span>
+          Voicely
+        </a>
+        <div class="nav-links">
+          <a href="/compare/transcription-apps">Compare apps</a>
+          <a href="/support">Support</a>
+          <a href="/">Home</a>
+        </div>
+      </nav>
+
+      <article class="document article">
+        <p class="eyebrow">Guide</p>
+        <h1>How to transcribe meeting recordings locally on a Mac</h1>
+        <p class="lede">
+          Any Mac with Apple silicon (M1 or later) can turn an hour of meeting audio into text in minutes without sending it anywhere. You need an app that ships or downloads a speech model and runs it on the Mac's GPU or Neural Engine. This guide covers the apps that do it, how to capture a video call as well as a meeting in a room, and what to expect for speed. One of the apps, Voicely, is made by us.
+        </p>
+        <p class="meta">App details from each developer's website and the U.S. App Store, checked December 1, 2026.</p>
+
+        <section class="content-block">
+          <h2>Apps that transcribe on the Mac</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>Price</th>
+                  <th>Speech models</th>
+                  <th>Online calls</th>
+                  <th>Speaker labels</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MacWhisper</td>
+                  <td>Free version; Pro €64 once</td>
+                  <td>Whisper, Parakeet and others locally; optional cloud services</td>
+                  <td>Records Zoom, Teams, Webex and any app's audio</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <td>Whisper Notes</td>
+                  <td>Website app free up to 5,000 words a week, $14 to unlock; Mac App Store version $7.99 including iPhone</td>
+                  <td>Parakeet built in; Whisper, SenseVoice, Qwen3-ASR 1.7B (beta) downloadable</td>
+                  <td>Has a meeting panel with a live transcript on Apple silicon</td>
+                  <td>Yes, up to 8, after recording</td>
+                </tr>
+                <tr>
+                  <td>Aiko</td>
+                  <td>$19–$24 once, all platforms</td>
+                  <td>Whisper large, included</td>
+                  <td>Files and its own recordings only</td>
+                  <td>No</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Voicely (ours)</td>
+                  <td>Free</td>
+                  <td>Qwen3-ASR 0.6B and Parakeet Ultra, included</td>
+                  <td>Microphone only</td>
+                  <td>Yes, while recording</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>MacWhisper</strong> is the most Mac-centric option: it records calls directly from Zoom, Teams and other apps, imports audio and video, and offers many local models. Some features need Pro, and it can also send audio to cloud services you configure, so check which model is selected for sensitive recordings.</li>
+            <li><strong>Whisper Notes</strong> lets you choose the model per recording, including the larger Qwen3-ASR 1.7B, for which it recommends 16 GB of memory. Its Mac App Store version also runs on Intel Macs with fewer models.</li>
+            <li><strong>Aiko</strong> is the simplest: drop in a file, get Whisper's transcript, export subtitles. It needs macOS 26.6 or later and does not transcribe while recording.</li>
+            <li><strong>Voicely</strong> transcribes and labels speakers while you record, in about 30 languages including meetings that mix them, and syncs notes with your iPhone and iPad through iCloud. It needs macOS 15 and Apple silicon, and records only what the microphone hears.</li>
+          </ul>
+          <p>
+            macOS also has Live Captions (System Settings &gt; Accessibility), which captions any audio playing on the Mac in real time on the device. It is built for following along, not for keeping a transcript of the meeting.
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>Recording a video call vs a meeting in the room</h2>
+          <p>
+            For a meeting around a table, any of these apps works: put the MacBook in the middle of the table, closer to the people who speak quietly, and start recording.
+          </p>
+          <p>
+            A video call is different, because the other participants' voices come out of the Mac rather than into its microphone. You have three ways to capture both sides:
+          </p>
+          <ol>
+            <li><strong>An app that records app audio.</strong> MacWhisper captures the call's audio from Zoom, Teams and other apps directly, which gives the cleanest recording of remote speakers.</li>
+            <li><strong>Speakers instead of headphones.</strong> A microphone-only app such as Voicely then hears both sides. The remote voices are less clean than a direct capture, so keep the volume up and the room quiet.</li>
+            <li><strong>A second device.</strong> Run a recording app on an iPhone or iPad next to the Mac's speakers.</li>
+          </ol>
+          <p>
+            Whichever you choose, tell the other participants you are recording. Consent rules vary by country and by employer, and a local transcript does not change them.
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>Hardware and speed</h2>
+          <p>
+            All of these apps are designed for Apple silicon; on Intel Macs, local transcription is either unavailable or slow. Memory matters for the larger models: Whisper Notes recommends 8 GB for Whisper Large V3 Turbo and 16 GB for Qwen3-ASR 1.7B.
+          </p>
+          <p>
+            For a sense of speed, we timed the two models Voicely uses on an M4 Mac. Qwen3-ASR 0.6B ran at about 24 times real time, so an hour of audio takes about two and a half minutes, using about 2.2 GB of memory. Parakeet Ultra ran at over 100 times real time, under a minute for an hour. Finding speakers and cutting audio at pauses add time on top. Because Voicely transcribes during the recording, the wait after a meeting is usually only the last few seconds; imported files take the full time.
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>Make sure it really stays on the Mac</h2>
+          <p>
+            Turn off Wi-Fi, transcribe a short recording, and see whether it finishes. Then check the App Privacy section of the App Store listing and, for apps that also offer cloud models, which model is selected. Our guide <a href="/guides/does-my-transcription-app-upload-audio">How to tell whether a transcription app uploads your audio</a> walks through these checks.
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>Related</h2>
+          <ul>
+            <li><a href="/compare/voicely-vs-whisper-notes">Voicely vs Whisper Notes</a></li>
+            <li><a href="/compare/voicely-vs-aiko">Voicely vs Aiko</a></li>
+            <li><a href="/compare/voicely-vs-otter">Voicely vs Otter</a></li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>About Voicely</h2>
+          <p>
+            Voicely records meetings and transcribes them on your Mac, iPhone or iPad, with speaker labels while you record. Free, no account, no servers.
+          </p>
+          <div class="button-row">
+            <a class="button-link" href="https://apps.apple.com/app/id6746871154">Get it free on the App Store</a>
+            <a class="button-link secondary" href="/">About Voicely</a>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer-links">
+        <a href="/">Home</a>
+        <a href="/compare/transcription-apps">Compare transcription apps</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy Policy</a>
+      </footer>
+    </main>
+  </body>
+</html>

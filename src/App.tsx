@@ -117,6 +117,14 @@ function App() {
           <a href="/support">Support</a>
           <a href="/compare/transcription-apps">Compare transcription apps</a>
           <a href="/guides/does-my-transcription-app-upload-audio">Does my app upload audio?</a>
+          <a href="/compare/voicely-vs-whisper-notes">Voicely vs Whisper Notes</a>
+          <a href="/compare/voicely-vs-aiko">Voicely vs Aiko</a>
+          <a href="/compare/voicely-vs-otter">Voicely vs Otter</a>
+          <a href="/guides/transcribe-meetings-on-mac-locally">Transcribe meetings on a Mac</a>
+          <a href="/guides/speaker-labels-in-transcripts">Speaker labels</a>
+          <a href="/zh-tw/compare/voicely-vs-iphone-voice-memos" lang="zh-Hant-TW">語音備忘錄比較</a>
+          <a href="/zh-tw/guides/iphone-offline-meeting-transcription" lang="zh-Hant-TW">iPhone 離線逐字稿</a>
+          <a href="/zh-tw/guides/mixed-chinese-english-meeting-transcription" lang="zh-Hant-TW">中英夾雜的會議</a>
           <a href="mailto:hellotaotao@gmail.com">Contact</a>
         </div>
       </section>
