@@ -53,7 +53,7 @@
             結論：Voicely 用的千問模型，中文明顯比 Whisper 準，和各大廠的雲端轉寫服務在同一個水準。
           </p>
           <p>
-            下表取自 Hugging Face 的公開排行榜 Open ASR Leaderboard（多語言榜的中文項目）。所有模型由排行榜用同一套資料和算法評分。<strong>錯字率</strong>是聽錯、漏掉和多出來的字，佔正確答案總字數的比例，<strong>越低越好</strong>。
+            下表取自 Hugging Face 的公開排行榜 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a>（多語言榜的中文項目）。所有模型由排行榜用同一套資料和算法評分。<strong>錯字率</strong>是聽錯、漏掉和多出來的字，佔正確答案總字數的比例，<strong>越低越好</strong>。
           </p>
           <div class="table-wrap">
             <table>
@@ -109,7 +109,7 @@
             </table>
           </div>
           <ul>
-            <li><strong>會議錄音差距更大。</strong>千問團隊在模型說明裡公布了中文會議錄音（WenetSpeech meeting）的成績：千問 0.6B 錯 6.88%，Whisper large-v3 錯 19.11%，Gemini 2.5 Pro 錯 13.47%。這組是千問團隊自己測的。</li>
+            <li><strong>會議錄音差距更大。</strong>千問團隊在<a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B">模型說明</a>裡公布了中文會議錄音（WenetSpeech meeting）的成績：千問 0.6B 錯 6.88%，Whisper large-v3 錯 19.11%，Gemini 2.5 Pro 錯 13.47%。這組是千問團隊自己測的。</li>
             <li><strong>更大的模型更準一些。</strong>千問 1.7B 比 0.6B 少錯約兩成，但需要更多記憶體（Whisper Notes 建議 16 GB）、速度約慢三倍。Voicely 選 0.6B，是為了 iPhone、iPad 和 Mac 都能用同一個模型。</li>
             <li><strong>手機上的 Whisper 通常更小。</strong>表中的 Whisper 是最大的版本；App 在 iPhone 上常改用 medium 或 small，準確度只會更低。</li>
           </ul>
@@ -153,14 +153,29 @@
             換句話說，在 iPhone 上，Voicely 的千問比 Whisper Notes 能選的 SenseVoice 和 Whisper 更適合中英夾雜；在 Mac 上，Whisper Notes 的千問 1.7B 比 Voicely 的 0.6B 更準一些，代價是記憶體和速度。
           </p>
           <p>
-            Voicely 的語言選項請選<strong>「中文和其他語言」</strong>，中英混說都交給千問處理，遇到整段英文時再交給 Parakeet Ultra，因為它的英文比千問 0.6B 準：同一個排行榜的英文會議錄音測試（AMI）上，Parakeet Ultra 錯 8.42% 的詞，千問 0.6B 錯 9.33%，Whisper large-v3 錯 13.63%。千問輸出的是簡體字，到「設定」的「中文字形」選<strong>繁體（台灣）</strong>，顯示、複製和分享的文字都會是繁體。
+            用 Voicely 錄中英夾雜的會議，語言選項請選<strong>「中文和其他語言」</strong>。千問輸出的是簡體字，到「設定」的「中文字形」選<strong>繁體（台灣）</strong>，顯示、複製和分享的文字都會是繁體。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>Voicely 怎麼讓兩個模型分工</h2>
+          <p>
+            千問擅長中文和中英夾雜，但英文不是它最強的；Parakeet Ultra 的英文更準，卻完全不會中文。Voicely 兩個都裝在 App 裡，選「中文和其他語言」時這樣分工：
+          </p>
+          <ol>
+            <li><strong>錄音時，千問轉全部內容。</strong>中文、英文和同一句裡的中英夾雜都由它寫出來，會議進行中就能看到文字。</li>
+            <li><strong>按下停止後，大段英文交給 Parakeet Ultra 重轉。</strong>Voicely 找出連續講英文（或其他歐洲語言）好幾分鐘的段落，用 Parakeet Ultra 再轉一次，換掉千問的文字。中文和夾雜的句子不動，仍是千問的結果。</li>
+            <li><strong>整段錄音都是英文時，</strong>全部交給 Parakeet Ultra。</li>
+          </ol>
+          <p>
+            這樣中文和夾雜的部分用中文最強的模型，大段英文用英文最強的模型。英文差多少，可以看同一個<a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">排行榜</a>的英文會議錄音測試（AMI）：Parakeet Ultra 錯 8.42% 的詞，千問 0.6B 錯 9.33%，Whisper large-v3 錯 13.63%。
           </p>
         </section>
 
         <section class="content-block">
           <h2>台語和粵語呢？</h2>
           <p>
-            千問 Qwen3-ASR 的官方模型說明列出 22 種中文方言，包括粵語和閩南語，Voicely 選「中文和其他語言」時會用到它。不過我們還沒有用台語錄音實測過，閩南語的訓練資料也未必是台灣腔，台語比例高的會議建議先錄一段試試。雅婷逐字稿的 App Store 頁面則明確列出台語，雖然它在雲端轉寫。
+            千問 Qwen3-ASR 的<a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B">官方模型說明</a>列出 22 種中文方言，包括粵語和閩南語，Voicely 選「中文和其他語言」時會用到它。不過我們還沒有用台語錄音實測過，閩南語的訓練資料也未必是台灣腔，台語比例高的會議建議先錄一段試試。雅婷逐字稿的 App Store 頁面則明確列出台語，雖然它在雲端轉寫。
           </p>
         </section>
 
