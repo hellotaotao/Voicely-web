@@ -79,7 +79,12 @@ export function LiveTranscriptionDemo() {
   const [stageWidth, setStageWidth] = useState(0)
   const [visible, setVisible] = useState(true)
   const [pageShown, setPageShown] = useState(true)
-  const [reduced] = useState(prefersReducedMotion)
+  // Read in an effect, not in the initial state: the prerendered HTML has no window and must match the first client render.
+  const [reduced, setReduced] = useState(false)
+
+  useEffect(() => {
+    setReduced(prefersReducedMotion())
+  }, [])
 
   useEffect(() => {
     const stage = stageRef.current
