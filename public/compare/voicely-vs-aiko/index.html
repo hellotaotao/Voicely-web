@@ -131,7 +131,7 @@
             Whisper's language list is longer than Voicely's, and if your recordings are in a language outside Voicely's 30 or so, Aiko is the better choice. Whisper settles on one language for a stretch of audio, though, which is why Aiko's FAQ says mixed-language audio is not handled reliably.
           </p>
           <p>
-            Voicely is built for that case. Its Qwen3-ASR model writes each language as it is spoken, and passages in English or another European language go to Parakeet Ultra. On the AMI corpus of recorded English meetings, Parakeet Ultra made 18% fewer word errors than Qwen3-ASR 0.6B on the room microphone (23.43% vs 28.62% word error rate, lower is better; 10 meetings, measured by us on an M4 Mac in November 2026).
+            Voicely is built for that case. Its Qwen3-ASR model writes each language as it is spoken, and passages in English or another European language go to Parakeet Ultra. On clear read English (200 sentences from the public FLEURS test set) the two models are close: Parakeet Ultra gets 6.35% of words wrong and Qwen3-ASR 0.6B 5.73% (lower is better). On the AMI corpus of recorded English meetings, captured by one microphone in the room, Parakeet Ultra made 18% fewer word errors than Qwen3-ASR 0.6B: 23.43% vs 28.62% over 10 meetings. Meeting audio from across a table is that much harder for every model. We measured both on an M4 Mac in November and December 2026.
           </p>
         </section>
 

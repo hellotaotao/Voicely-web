@@ -116,7 +116,7 @@
             This is the biggest difference in daily use. Whisper Notes is a toolbox: Parakeet is fast and handles English and European languages, Whisper covers about 100 languages, SenseVoice is aimed at East Asian languages, and on a Mac with enough memory Qwen3-ASR 1.7B covers 30. You pick one per recording, and its FAQ says the app does not switch engines on its own.
           </p>
           <p>
-            Voicely has a single language setting. With <strong>All supported languages</strong>, Qwen3-ASR handles everything, and passages in English or another European language go to Parakeet Ultra, which is more accurate on them. With <strong>English &amp; European</strong>, only Parakeet Ultra runs, which is faster and uses less memory. There are no models to download or compare.
+            Voicely has a single language setting. With <strong>All supported languages</strong>, Qwen3-ASR handles everything, and passages in English or another European language go to Parakeet Ultra, which makes fewer errors on them in meeting recordings. With <strong>English &amp; European</strong>, only Parakeet Ultra runs, which is faster and uses less memory. There are no models to download or compare.
           </p>
           <p>
             Model choice matters most when a meeting mixes languages. A model that decides the language once per recording, or once per 30-second chunk, can write a whole stretch in the wrong language or drop words from the other one. We measured this on ASCEND, a public research corpus of conversations that switch languages mid-sentence (136 minutes). Character and word error rate on the mixed-language passages, lower is better:
@@ -155,6 +155,9 @@
           </div>
           <p>
             We ran the official releases of each model on an M4 Mac in November 2026, with the same audio slices for all three. The 1.7B model makes about one in ten fewer errors than the 0.6B one but ran about three times slower and used about 3.5 GB of memory against 2.2 GB, so Voicely uses the smaller model, which also runs on iPhone. SenseVoice gives each slice one language label; in our run it labeled 20 of 139 mixed slices as a single language and lost much of the other. Whisper was not part of this test.
+          </p>
+          <p>
+            <strong>How to read these numbers.</strong> ASCEND is casual conversation between university students, quick and accented, so it is a hard test for any model. The score also counts every difference from the human transcript as an error, including fillers like "uh" written as "ah" and one pronoun swapped for a same-sounding one; leaving out filler words alone brings the 0.6B model from 11.42% to 10.38%. The numbers are meant for comparing models on the same audio. On clear read speech from the public FLEURS test set (200 sentences, December 2026), the same model gets 5.73% of English words wrong, and 96 of the 200 sentences come out with no error at all; most remaining errors are unusual names.
           </p>
         </section>
 
