@@ -388,7 +388,7 @@ function RecordingBar({ frame }: { frame: DemoFrame }) {
             <span className="demo-language-dot" />
             <span>
               <small>Language</small>
-              Auto Detect
+              All languages
             </span>
             <UpDownIcon />
           </div>

@@ -22,9 +22,9 @@ export const voicelyMessaging = {
   facts: ['Free', 'No account', 'Transcribes offline', 'Many languages, even mixed'],
   features: [
     {
-      title: 'Text while you record',
+      title: 'Text and speakers while you record',
       description:
-        'The transcript builds as the meeting goes. When you stop, Voicely finishes the last few seconds and the note is ready.',
+        'The transcript builds as the meeting goes, and once a second person speaks, each passage shows who said it. When you stop, Voicely finishes the last few seconds and the note is ready.',
     },
     {
       title: 'Keeps going when you lock the screen',
@@ -34,7 +34,7 @@ export const voicelyMessaging = {
     {
       title: 'Mixed languages',
       description:
-        'Auto Detect handles many languages, including meetings that switch between them, for example Chinese with English. For all-English recordings, choose English to transcribe faster.',
+        'All supported languages handles about 30 languages, including meetings that switch between them, for example Chinese with English. For recordings only in English or other European languages, choose English & European to transcribe faster.',
     },
     {
       title: 'Stops on time',
@@ -87,13 +87,14 @@ export const voicelyMessaging = {
   ] satisfies MessagingCard[],
   underTheHood: [
     'Qwen3-ASR 0.6B for every language, on the GPU on Mac and the Neural Engine on iPhone and iPad',
-    'Parakeet TDT 0.6B v2 for long English passages and English-only recordings',
+    'Parakeet Ultra, built on NVIDIA Parakeet TDT 0.6B v3, for passages in English and 24 other European languages',
+    'Nemotron 3 speaker detection, which labels who is speaking while you record',
     'Voice activity detection that skips silence and cuts audio at pauses',
-    'Both models ship inside the app: nothing to download after install',
+    'All three models ship inside the app: nothing to download after install',
   ],
   requirements: [
     'iPhone or iPad with iOS / iPadOS 18 or later',
     'Mac with Apple silicon and macOS 15 or later',
-    'About 1.4 GB of storage (1.5 GB on Mac), mostly the speech models',
+    'About 1.7 GB of storage, mostly the speech models',
   ],
 }

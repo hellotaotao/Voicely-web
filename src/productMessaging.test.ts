@@ -56,6 +56,6 @@ describe('voicelyMessaging', () => {
 
     expect(requirements).toContain('iOS / iPadOS 18')
     expect(requirements).toContain('Apple silicon')
-    expect(requirements).toContain('1.4 GB')
+    expect(requirements).toContain('1.7 GB')
   })
 })
