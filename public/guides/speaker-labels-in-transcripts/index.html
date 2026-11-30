@@ -109,7 +109,7 @@
         <section class="content-block">
           <h2>Where speaker labels go wrong</h2>
           <ul>
-            <li><strong>Short interjections.</strong> "Right", "yes, exactly", a two-second question. These are hard for both the speech model and the speaker model. In our tests on recorded conversations, turns shorter than three seconds had an error rate of about 19%, against about 12% overall, however the audio was cut.</li>
+            <li><strong>Short interjections.</strong> "Right", "yes, exactly", a two-second question. These are hard for both the speech model and the speaker model. In our tests on recorded conversations, turns shorter than three seconds had clearly more transcription errors than the rest, however the audio was cut.</li>
             <li><strong>People talking over each other.</strong> Overlap is less common than it feels: in four real conversations we measured, two or more people spoke at once only 0.5% to 4% of the time. But those moments are where labels and words both suffer.</li>
             <li><strong>One person split in two.</strong> A speaker who moves away from the microphone, or changes tone sharply, can show up as a new speaker. Rename both labels to the same name to merge them by eye.</li>
             <li><strong>Distance.</strong> A quiet voice at the far end of a long table gives the model little to work with. Similar-sounding voices at the same distance are the hardest case.</li>

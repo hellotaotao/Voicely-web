@@ -131,38 +131,54 @@
         <section class="content-block">
           <h2>Accuracy</h2>
           <p>
-            Accuracy depends more on the recording than on the app: distance from the speakers, room echo, and people talking over each other. To give a sense of scale, here is what we measured for Voicely's two models on two public test sets: FLEURS, sentences read aloud clearly by one person, and AMI, recorded English meetings. The number is word error rate: wrong, missing and extra words divided by the words actually spoken, so lower is better.
+            Otter does not publish error rates for its own speech recognition, so there is no fair number to set against Voicely's. What can be compared is the speech models. The <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a> tests open models and paid cloud services on the same English recordings and scores them the same way. Word error rate is the share of words that come out wrong, missing or extra; lower is better.
           </p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Recording</th>
-                  <th>Parakeet Ultra</th>
-                  <th>Qwen3-ASR 0.6B</th>
+                  <th>Model or service</th>
+                  <th>Runs</th>
+                  <th>Average word error rate</th>
+                  <th>Meeting recordings (AMI)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Clear read speech, one speaker (FLEURS, 200 sentences)</td>
-                  <td>6.35%</td>
-                  <td>5.73%</td>
+                  <td>ElevenLabs Scribe v2</td>
+                  <td>Cloud</td>
+                  <td>5.93%</td>
+                  <td>8.20%</td>
                 </tr>
                 <tr>
-                  <td>AMI meetings, headset per person (2 meetings)</td>
-                  <td>18.37%</td>
-                  <td>20.72%</td>
+                  <td>AssemblyAI Universal-3.5 Pro</td>
+                  <td>Cloud</td>
+                  <td>6.21%</td>
+                  <td>10.63%</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Parakeet Ultra (Voicely, English)</td>
+                  <td>On device</td>
+                  <td>6.56%</td>
+                  <td>8.42%</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Qwen3-ASR 0.6B (Voicely, other languages)</td>
+                  <td>On device</td>
+                  <td>7.07%</td>
+                  <td>9.33%</td>
                 </tr>
                 <tr>
-                  <td>AMI meetings, one microphone in the room (10 meetings)</td>
-                  <td>23.43%</td>
-                  <td>28.62%</td>
+                  <td>Whisper large-v3</td>
+                  <td>On device or cloud</td>
+                  <td>8.24%</td>
+                  <td>13.63%</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p>
-            Measured on an M4 Mac, AMI in November and FLEURS in December 2026. The same models go from about 6% on clear speech to 23–29% on a meeting recorded from across the table, which shows how much the recording matters. AMI is one of the hardest public tests, with informal speech, short interruptions and overlapping talk. On FLEURS, 81 (Parakeet Ultra) and 96 (Qwen3-ASR) of the 200 sentences came out without a single error, and most remaining errors were unusual names such as "Chandra Shekhar Solanki". The two models are close on clear speech; Parakeet Ultra pulls ahead on meeting audio, which is why Voicely sends English passages to it. We have not run Otter on these sets, so this is not a head-to-head comparison.
+            Leaderboard checked December 1, 2026. The English model in Voicely makes about 20% fewer errors than Whisper large-v3 on average and nearly 40% fewer on meeting recordings, and it is in the same range as the paid cloud services. In any app, accuracy still depends on the recording: distance from the speakers, room echo and people talking over each other matter more than the choice between good models.
           </p>
         </section>
 

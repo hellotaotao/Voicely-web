@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>中英夾雜的會議怎麼轉逐字稿？語音模型實測與 App 選擇 | Voicely</title>
+    <title>中英夾雜的會議怎麼轉逐字稿？語音模型準確度與 App 選擇 | Voicely</title>
     <meta
       name="description"
-      content="為什麼中英夾雜的錄音容易轉錯、漏字或整段被翻成一種語言？我們在公開的中英混說語料上實測千問 Qwen3-ASR 與 SenseVoice 的錯誤率，並整理 iPhone 和 Mac 上能處理混說的 App。"
+      content="為什麼中英夾雜的錄音容易漏字或整段寫成一種語言？附上 Hugging Face 公開排行榜的中文準確度：Voicely 用的千問模型比 Whisper 準，和各大廠雲端服務同一水準。並整理 iPhone 和 Mac 上能處理中英夾雜的 App。"
     />
     <link rel="canonical" href="https://voicely.taotao.au/zh-tw/guides/mixed-chinese-english-meeting-transcription" />
     <link rel="stylesheet" href="/legal.css" />
@@ -31,105 +31,88 @@
         <p class="eyebrow">教學</p>
         <h1>中英夾雜的會議怎麼轉逐字稿？</h1>
         <p class="lede">
-          「這個 feature 下個 sprint 再 review」——台灣的會議很少只講一種語言。很多轉寫工具遇到這種句子會漏掉英文、把英文寫成同音中文，或把整段翻成同一種語言。差別主要在語音模型怎麼決定「現在講的是哪種語言」。這篇說明原因、附上我們在公開語料上的實測數字，並整理能處理混說的 App。其中 Voicely 是我們做的。
+          「這個 feature 下個 sprint 再 review」——台灣的會議很少只講一種語言。很多轉寫工具遇到這種句子會漏掉英文、把英文寫成同音中文，或把整段寫成同一種語言。差別主要在語音模型怎麼決定「現在講的是哪種語言」。這篇說明原因、附上公開排行榜的準確度，並整理能處理中英夾雜的 App。其中 Voicely 是我們做的。
         </p>
-        <p class="meta">實測於 2026 年 11 月；各 App 資訊於 2026 年 12 月 1 日查證。</p>
+        <p class="meta">排行榜數字與各 App 資訊於 2026 年 12 月 1 日查證。</p>
 
         <section class="content-block">
-          <h2>為什麼混說容易轉錯</h2>
+          <h2>為什麼中英夾雜容易轉錯</h2>
           <p>
-            不少語音模型會先替一段音訊判斷「這是哪種語言」，再照那個語言寫出文字。判斷的單位越大，混說就越吃虧：
+            不少語音模型會先替一段錄音判斷「這是哪種語言」，再照那個語言寫出文字。判斷的單位越大，中英夾雜就越吃虧：
           </p>
           <ul>
-            <li><strong>Whisper</strong> 依每段約 30 秒的音訊判斷語言，有些 App 甚至整段錄音只判斷一次。判成中文時，英文詞常被寫成同音字或直接漏掉。Aiko（使用 Whisper）的常見問題就寫明，混用多種語言的音訊處理得「不可靠」。</li>
-            <li><strong>SenseVoice</strong> 每一段只給一個語言標籤。我們的測試裡，混說片段被判成英文時，中文大量遺失（數字見下方）。</li>
-            <li><strong>千問 Qwen3-ASR</strong> 是大型語言模型架構的語音模型，按講出來的語言逐字寫出，中英文可以出現在同一句裡。</li>
+            <li><strong>Whisper</strong> 依每段約 30 秒的錄音判斷語言。判成中文時，英文詞常被寫成同音字或直接漏掉。使用 Whisper 的 Aiko 在常見問題裡就寫明，混用多種語言的錄音處理得「不可靠」。</li>
+            <li><strong>速度快的小模型</strong>（例如 Whisper Notes 在 iPhone 上處理中文時可選的 SenseVoice）每段錄音只判斷一種語言。遇到中英夾雜，常把整段當成英文，中文就漏掉了。我們用香港科技大學公開的中英混說對話錄音實測，中英夾雜的段落它比千問多錯約三成。</li>
+            <li><strong>千問 Qwen3-ASR</strong>（Voicely 使用）建立在大型語言模型上，按講出來的語言逐字寫出，中文和英文可以出現在同一句裡。</li>
           </ul>
         </section>
 
         <section class="content-block">
-          <h2>實測：同一份混說語料，三個模型的錯誤率</h2>
+          <h2>Voicely 用的模型準不準？</h2>
           <p>
-            測試資料是 ASCEND，香港科技大學公開的中英混說對話語料，取其中 136 分鐘、切成 322 片，三個模型用完全相同的切片。<strong>錯誤率</strong>是把模型輸出改成正確答案所需的增刪改次數，除以正確答案的字詞數（中文按字、英文按詞），<strong>越低越好</strong>。模型都用官方版本，在 M4 Mac 上執行。
+            結論：Voicely 用的千問模型，中文明顯比 Whisper 準，和各大廠的雲端轉寫服務在同一個水準。
+          </p>
+          <p>
+            下表取自 Hugging Face 的公開排行榜 Open ASR Leaderboard（多語言榜的中文項目）。所有模型由排行榜用同一套資料和算法評分。<strong>錯字率</strong>是聽錯、漏掉和多出來的字，佔正確答案總字數的比例，<strong>越低越好</strong>。
           </p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>模型</th>
-                  <th>純中文片段</th>
-                  <th>純英文片段</th>
-                  <th>中英混說片段</th>
-                  <th>全部</th>
+                  <th>模型或服務</th>
+                  <th>在哪裡轉寫</th>
+                  <th>中文錯字率</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
+                  <td>Microsoft Azure Speech</td>
+                  <td>雲端</td>
+                  <td>1.89%</td>
+                </tr>
+                <tr>
                   <td>千問 Qwen3-ASR 1.7B</td>
-                  <td>7.46%</td>
-                  <td>18.81%</td>
-                  <td>11.10%</td>
-                  <td>10.30%</td>
+                  <td>本機（Whisper Notes 的 Mac 版提供）</td>
+                  <td>2.12%</td>
                 </tr>
                 <tr class="is-ours">
                   <td>千問 Qwen3-ASR 0.6B（Voicely 使用）</td>
-                  <td>8.23%</td>
-                  <td>20.52%</td>
-                  <td>12.42%</td>
-                  <td>11.42%</td>
+                  <td>本機</td>
+                  <td>2.66%</td>
                 </tr>
                 <tr>
-                  <td>SenseVoice Small（帶標點模式）</td>
-                  <td>8.97%</td>
-                  <td>23.35%</td>
-                  <td>16.14%</td>
-                  <td>13.69%</td>
+                  <td>OpenAI gpt-transcribe</td>
+                  <td>雲端</td>
+                  <td>3.04%</td>
+                </tr>
+                <tr>
+                  <td>AssemblyAI Universal-3.5 Pro</td>
+                  <td>雲端</td>
+                  <td>3.09%</td>
+                </tr>
+                <tr>
+                  <td>Speechmatics</td>
+                  <td>雲端</td>
+                  <td>3.66%</td>
+                </tr>
+                <tr>
+                  <td>Whisper large-v3</td>
+                  <td>本機</td>
+                  <td>4.78%</td>
+                </tr>
+                <tr>
+                  <td>Whisper large-v3 turbo</td>
+                  <td>本機</td>
+                  <td>5.50%</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <ul>
-            <li><strong>差距集中在混說。</strong>純中文三者相差不到一個百分點；混說片段 SenseVoice 的錯誤率比千問 0.6B 高約三成（16.14% 對 12.42%）。</li>
-            <li><strong>原因是語言判錯。</strong>139 片混說裡，SenseVoice 把 20 片判成英文，這 20 片的錯誤率約 30%，正確答案裡 556 個漢字只寫出約 400 個；千問 0.6B 寫出 536 個。</li>
-            <li><strong>大模型更準，但更慢、更吃記憶體。</strong>1.7B 比 0.6B 少約一成錯誤，但速度約慢三倍（實時的 8.3 倍對 24.4 倍），記憶體約 3.5 GB 對 2.2 GB。</li>
-            <li><strong>限制：</strong>ASCEND 是香港口音的普通話混英文對話，不是台灣口音，也不是會議錄音；Whisper 沒有列入這次測試。</li>
+            <li><strong>會議錄音差距更大。</strong>千問團隊在模型說明裡公布了中文會議錄音（WenetSpeech meeting）的成績：千問 0.6B 錯 6.88%，Whisper large-v3 錯 19.11%，Gemini 2.5 Pro 錯 13.47%。這組是千問團隊自己測的。</li>
+            <li><strong>更大的模型更準一些。</strong>千問 1.7B 比 0.6B 少錯約兩成，但需要更多記憶體（Whisper Notes 建議 16 GB）、速度約慢三倍。Voicely 選 0.6B，是為了 iPhone、iPad 和 Mac 都能用同一個模型。</li>
+            <li><strong>手機上的 Whisper 通常更小。</strong>表中的 Whisper 是最大的版本；App 在 iPhone 上常改用 medium 或 small，準確度只會更低。</li>
           </ul>
-        </section>
-
-        <section class="content-block">
-          <h2>這些數字怎麼看</h2>
-          <p>
-            十幾 % 的錯誤率聽起來很多，有兩個原因。第一，ASCEND 是大學生之間的閒聊，語速快、有口音、常常搶話，對任何模型都是難題。第二，這種算法只要和人工逐字稿不一樣就算錯，包括「呃」寫成「嗯」（光這一種就有 27 次）、「它」寫成「他」、ok 寫成 okay。只把「嗯、啊、呃」這類語氣詞從兩邊拿掉，千問 0.6B 就從 11.42% 降到 10.38%。這組數字是拿來比較模型的，不代表日常錄音的效果。
-          </p>
-          <p>
-            錄音清楚時差很多。我們另外用公開語料 FLEURS 的朗讀錄音測了一次（2026 年 12 月，同一台 M4 Mac）：一個人清楚地念一句話，每種語言 200 句。
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>清楚的朗讀錄音</th>
-                  <th>千問 Qwen3-ASR 0.6B</th>
-                  <th>Parakeet Ultra</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>普通話（按字計，6,881 字）</td>
-                  <td>2.22%，200 句中 123 句全對</td>
-                  <td>不支援中文</td>
-                </tr>
-                <tr>
-                  <td>英文（按詞計，4,486 詞）</td>
-                  <td>5.73%，96 句全對</td>
-                  <td>6.35%，81 句全對</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            普通話剩下的錯多半是罕見的地名、人名音譯（摩爾多瓦首都「基希訥烏」寫成「辛基納烏」）和同音字；英文剩下的錯大多是不常見的人名。普通話只挑了沒有英文和阿拉伯數字的句子，因為 FLEURS 的參考答案會在中文譯名後面附上英文原名、把數字寫成阿拉伯數字，朗讀者通常不會照念，留著就會變成任何模型都避不開的「錯」。
-          </p>
         </section>
 
         <section class="content-block">
@@ -154,7 +137,7 @@
                 <tr>
                   <td>Whisper Notes</td>
                   <td>iPhone、iPad、Mac 本機</td>
-                  <td>iPhone 上可選 SenseVoice 或 Whisper；Mac 上另有千問 1.7B（測試版，建議 16 GB 記憶體）</td>
+                  <td>iPhone 上處理中文可選 SenseVoice 或 Whisper；Mac 版另有千問 1.7B（測試版，建議 16 GB 記憶體）</td>
                   <td>US$7.99；模型要自己選、需在 App 內下載</td>
                 </tr>
                 <tr>
@@ -167,7 +150,10 @@
             </table>
           </div>
           <p>
-            Voicely 的語言選項請選<strong>「中文和其他語言」</strong>，中英混說都交給千問處理，遇到整段英文時再交給 Parakeet Ultra。清楚的英文朗讀兩者差不多（見上表），會議錄音則是 Parakeet Ultra 錯得少：在 AMI 英文會議語料上，用一支放在會議室中的麥克風錄音，Parakeet Ultra 的詞錯誤率是 23.43%，千問 0.6B 是 28.62%。千問輸出的是簡體字，到「設定」的「中文字形」選<strong>繁體（台灣）</strong>，顯示、複製和分享的文字都會是繁體。
+            換句話說，在 iPhone 上，Voicely 的千問比 Whisper Notes 能選的 SenseVoice 和 Whisper 更適合中英夾雜；在 Mac 上，Whisper Notes 的千問 1.7B 比 Voicely 的 0.6B 更準一些，代價是記憶體和速度。
+          </p>
+          <p>
+            Voicely 的語言選項請選<strong>「中文和其他語言」</strong>，中英混說都交給千問處理，遇到整段英文時再交給 Parakeet Ultra，因為它的英文比千問 0.6B 準：同一個排行榜的英文會議錄音測試（AMI）上，Parakeet Ultra 錯 8.42% 的詞，千問 0.6B 錯 9.33%，Whisper large-v3 錯 13.63%。千問輸出的是簡體字，到「設定」的「中文字形」選<strong>繁體（台灣）</strong>，顯示、複製和分享的文字都會是繁體。
           </p>
         </section>
 
@@ -182,7 +168,7 @@
           <h2>錄音時能做的事</h2>
           <ul>
             <li><strong>專有名詞和產品名最容易錯</strong>，不管哪個模型。會後用搜尋找出來統一修正，比逐句校對快。</li>
-            <li><strong>很短的插話（不到三秒）錯得最多。</strong>我們的測試裡，這類短句錯誤率約 19%，整體約 12%，跟怎麼切音訊無關。</li>
+            <li><strong>很短的插話最容易錯。</strong>一兩秒的「對」「好」「然後呢」，不管哪個模型都最常漏掉或聽錯。</li>
             <li><strong>手機離講者近一點</strong>，比換模型更能降低錯誤率。</li>
           </ul>
         </section>
