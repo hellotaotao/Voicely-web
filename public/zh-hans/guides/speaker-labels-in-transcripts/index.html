@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>怎么在会议文字稿里区分说话人 | Voicely</title>
+    <meta
+      name="description"
+      content="说话人标注是怎么做出来的、哪些 iPhone 和 Mac 转写 App 有这个功能、在哪些情况会出错，以及怎么录音才能让每个人都被标对。"
+    />
+    <link rel="canonical" href="https://voicely.taotao.au/zh-hans/guides/speaker-labels-in-transcripts" />
+    <link rel="stylesheet" href="/legal.css" />
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav-bar" aria-label="主要导览">
+        <a class="brand" href="/zh-hans/" aria-label="Voicely 首页">
+          <span class="brand-mark">◖</span>
+          Voicely
+        </a>
+        <div class="nav-links">
+          <a href="/zh-hans/compare/transcription-apps">App 比较</a>
+          <a href="/zh-hans/support">支持</a>
+          <a href="/zh-hans/">首页</a>
+        </div>
+      </nav>
+
+      <article class="document article">
+        <p class="eyebrow">指南</p>
+        <h1>怎么在会议文字稿里区分说话人</h1>
+        <p class="lede">
+          没有说话人的文字稿是一整片文字：看得出决定了什么，却看不出是谁同意的。说话人标注把每一段标上说话的人。这篇说明 App 怎么做出这些标注、哪些 iPhone 和 Mac App 有这个功能，以及怎么录音才能标得准。文中提到的 Voicely 是我们做的。
+        </p>
+        <p class="meta">各 App 信息取自开发者官网和 App Store 页面，2026 年 12 月 1 日查证。</p>
+
+        <section class="content-block">
+          <h2>两件不同的事：分开声音，和叫出名字</h2>
+          <p>
+            <strong>说话人分离</strong>回答「谁在什么时候说话」，但不知道任何人的名字。模型听完录音，发现声音换人时就记下来，再把同一个声音的段落归在一起：说话人 1、说话人 2、说话人 3。所有有说话人标注的 App 都会做这一步。
+          </p>
+          <p>
+            <strong>说话人识别</strong>则是替这些组加上真名。要么你自己把「说话人 1」改成「Maria」，要么 App 认出它以前学过的声音，例如 Otter 在你标记某人之后就会这样做。跨会议自动叫出名字，需要保存每个人的声纹，这也是它多半出现在有账号的云端服务里的原因之一。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>哪些 App 有说话人标注</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>在哪里运行</th>
+                  <th>说话人标注</th>
+                  <th>什么时候</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Otter</td>
+                  <td>云端</td>
+                  <td>有，标记后可按姓名识别</td>
+                  <td>会议中和会议后</td>
+                </tr>
+                <tr>
+                  <td>雅婷逐字稿</td>
+                  <td>云端</td>
+                  <td>有，「标示发话人的逐字稿」</td>
+                  <td>转写时</td>
+                </tr>
+                <tr>
+                  <td>MacWhisper</td>
+                  <td>Mac</td>
+                  <td>有，自动识别说话人</td>
+                  <td>转写时</td>
+                </tr>
+                <tr>
+                  <td>Whisper Notes</td>
+                  <td>iPhone、iPad、Mac</td>
+                  <td>有，最多 8 人</td>
+                  <td>录完后手动运行</td>
+                </tr>
+                <tr>
+                  <td>Aiko</td>
+                  <td>iPhone、iPad、Mac</td>
+                  <td>无</td>
+                  <td>—</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Voicely（我们做的）</td>
+                  <td>iPhone、iPad、Mac</td>
+                  <td>有，编号标出，可在笔记里改名</td>
+                  <td>录音时，导入的文件也有</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Apple 对语音备忘录和备忘录文字稿的说明文档没有提到说话人标注。需要的话，请用上面的 App。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>边录边标，还是录完再标</h2>
+          <p>
+            替录好的文件标说话人，对模型来说比较容易：它可以先听完整场会议，再决定总共有几个人。边录边标则要随着会议进行做决定，只知道接下来几秒的内容。
+          </p>
+          <p>
+            Voicely 用 Nemotron 3 边录边标。这个说话人模型会针对每 10 毫秒的录音，估计每个声音正在说话的几率。每一小段录音转写后，就归给那段时间在说话的人；Voicely 也会在换人的地方切开录音，让同一段很少混到两个人。结果是你在会议中看到的文字稿就已经分好了轮次。其他 App 则是在录好的文件上另外跑一次说话人分离，多花一个步骤，但可以自己选择什么时候花这个时间。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>说话人标注在哪些情况会出错</h2>
+          <ul>
+            <li><strong>很短的插话。</strong>「对」「是啊，没错」、两秒钟的提问。这些对语音模型和说话人模型都很难。我们用录好的对话测试，不到三秒的轮次转写错误明显比其他部分多，不管怎么切分录音都一样。</li>
+            <li><strong>多人同时说话。</strong>重叠说话其实没有感觉上那么多：我们量过的四段真实对话里，两人以上同时说话只占 0.5% 到 4% 的时间。但这些时候标注和文字都最容易出错。</li>
+            <li><strong>同一个人被拆成两个。</strong>说话人离麦克风越来越远，或语气突然改变，可能被当成新的说话人。把两个标注改成同一个名字，就能看出是同一人。</li>
+            <li><strong>距离。</strong>长桌另一头小声的人，留给模型的信息很少。距离相同、声音又相近的两个人最难分。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>怎么录音才能标得准</h2>
+          <ol>
+            <li><strong>设备放在中间，</strong>不要放在最大声的人面前。距离相近，每个人的音量就差不多。</li>
+            <li><strong>请大家一开始先说自己的名字。</strong>只要十秒，之后改标注就很容易。</li>
+            <li><strong>视频会议时，</strong>如果 App 支持就直接截取会议的声音，不然就用喇叭播放、不戴耳机，让麦克风听到所有人。</li>
+            <li><strong>避免旁边有人聊天或放音乐。</strong>房间里的第二场对话会变成另一批说话人。</li>
+            <li><strong>看一下最初几分钟。</strong>用边录边标的 App 时，最初几轮对话后看一眼文字稿。如果两个人被当成一个，把设备移近比较小声的那位。</li>
+          </ol>
+        </section>
+
+        <section class="content-block">
+          <h2>延伸阅读</h2>
+          <ul>
+            <li><a href="/zh-hans/compare/voicely-vs-whisper-notes">Voicely 与 Whisper Notes 比较</a></li>
+            <li><a href="/zh-hans/compare/voicely-vs-otter">Voicely 与 Otter 比较</a></li>
+            <li><a href="/zh-hans/guides/transcribe-meetings-on-mac-locally">在 Mac 上本地转写会议录音</a></li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>关于 Voicely</h2>
+          <p>
+            Voicely 录下会议，并在你的 iPhone、iPad 或 Mac 上转成文字稿，文字出现的同时就标出是谁在说话。免费、不用账号、没有服务器。
+          </p>
+          <div class="button-row">
+            <a class="button-link" href="https://apps.apple.com/app/id6746871154">在 App Store 免费下载</a>
+            <a class="button-link secondary" href="/zh-hans/">认识 Voicely</a>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer-links">
+        <a href="/zh-hans/">首页</a>
+        <a href="/zh-hans/compare/transcription-apps">转写 App 比较</a>
+        <a href="/zh-hans/support">支持</a>
+        <a href="/zh-hans/privacy">隐私政策</a>
+      </footer>
+    </main>
+  </body>
+</html>

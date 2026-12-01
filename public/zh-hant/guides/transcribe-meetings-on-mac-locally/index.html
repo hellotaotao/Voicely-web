@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>怎麼在 Mac 上本機轉寫會議錄音 | Voicely</title>
+    <meta
+      name="description"
+      content="在 Mac 上轉寫會議、錄音不上傳的 App：MacWhisper、Whisper Notes、Aiko 和 Voicely 比較，以及怎麼錄視訊會議、需要什麼硬體、轉寫有多快。"
+    />
+    <link rel="canonical" href="https://voicely.taotao.au/zh-hant/guides/transcribe-meetings-on-mac-locally" />
+    <link rel="stylesheet" href="/legal.css" />
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav-bar" aria-label="主要導覽">
+        <a class="brand" href="/zh-hant/" aria-label="Voicely 首頁">
+          <span class="brand-mark">◖</span>
+          Voicely
+        </a>
+        <div class="nav-links">
+          <a href="/zh-hant/compare/transcription-apps">App 比較</a>
+          <a href="/zh-hant/support">支援</a>
+          <a href="/zh-hant/">首頁</a>
+        </div>
+      </nav>
+
+      <article class="document article">
+        <p class="eyebrow">指南</p>
+        <h1>怎麼在 Mac 上本機轉寫會議錄音</h1>
+        <p class="lede">
+          任何搭載 Apple 晶片（M1 或更新）的 Mac，都能在幾分鐘內把一小時的會議錄音轉成文字，而且不用把錄音送到任何地方。你需要的是一個內建或下載語音模型、並在 Mac 的 GPU 或神經網路引擎上執行它的 App。這篇介紹能做到的 App、怎麼錄下視訊會議和實體會議，以及速度大概多快。其中 Voicely 是我們做的。
+        </p>
+        <p class="meta">各 App 資訊取自開發者官網和美國 App Store，2026 年 12 月 1 日查證。</p>
+
+        <section class="content-block">
+          <h2>能在 Mac 上轉寫的 App</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>價格</th>
+                  <th>語音模型</th>
+                  <th>線上會議</th>
+                  <th>說話者標示</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MacWhisper</td>
+                  <td>有免費版；Pro 買斷 €64</td>
+                  <td>本機的 Whisper、Parakeet 等；也可選用雲端服務</td>
+                  <td>能直接錄 Zoom、Teams、Webex 和任何 App 的聲音</td>
+                  <td>有</td>
+                </tr>
+                <tr>
+                  <td>Whisper Notes</td>
+                  <td>官網版每週 5,000 字內免費，US$14 解鎖；Mac App Store 版 US$7.99，含 iPhone 版</td>
+                  <td>內建 Parakeet；可下載 Whisper、SenseVoice、千問 Qwen3-ASR 1.7B（測試版）</td>
+                  <td>Apple 晶片 Mac 上有會議面板和即時逐字稿</td>
+                  <td>有，最多 8 人，錄完後執行</td>
+                </tr>
+                <tr>
+                  <td>Aiko</td>
+                  <td>US$19–24 買斷，所有平台通用</td>
+                  <td>Whisper large，內建</td>
+                  <td>只能轉檔案和它自己錄的音</td>
+                  <td>無</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Voicely（我們做的）</td>
+                  <td>免費</td>
+                  <td>千問 Qwen3-ASR 0.6B 和 Parakeet Ultra，內建</td>
+                  <td>只錄麥克風</td>
+                  <td>有，錄音時就標出</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>MacWhisper</strong> 是最以 Mac 為核心的選擇：能直接錄 Zoom、Teams 等 App 的通話，能匯入音訊和影片，也提供很多本機模型。部分功能需要 Pro；它也能把錄音送到你設定的雲端服務，處理敏感錄音時先確認選的是哪個模型。</li>
+            <li><strong>Whisper Notes</strong> 讓你每段錄音自己選模型，包括較大的千問 1.7B，官方建議搭配 16 GB 記憶體。它的 Mac App Store 版也能在 Intel Mac 上執行，只是模型較少。</li>
+            <li><strong>Aiko</strong> 最簡單：丟進檔案，拿到 Whisper 的逐字稿，再匯出字幕。需要 macOS 26.6 或更新版本，錄音時不轉寫。</li>
+            <li><strong>Voicely</strong> 邊錄邊轉並標示說話者，支援約 30 種語言，包括中英夾雜的會議，並透過 iCloud 和你的 iPhone、iPad 同步筆記。需要 macOS 15 和 Apple 晶片，只錄麥克風聽到的聲音。</li>
+          </ul>
+          <p>
+            macOS 也內建「即時字幕」（「系統設定」&gt;「輔助使用」），能在本機為 Mac 上播放的任何聲音即時加上字幕。它是用來邊聽邊看的，不是用來保存會議逐字稿的。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>錄視訊會議和實體會議</h2>
+          <p>
+            圍著桌子開的會，上面任何一個 App 都可以：把 MacBook 放在桌子中間，靠近說話小聲的人一點，然後開始錄音。
+          </p>
+          <p>
+            視訊會議不一樣，因為其他人的聲音是從 Mac 播出來的，不是進到麥克風的。有三種方法能錄到雙方：
+          </p>
+          <ol>
+            <li><strong>用能錄 App 聲音的 App。</strong>MacWhisper 能直接從 Zoom、Teams 等 App 擷取通話聲音，遠端講者錄得最清楚。</li>
+            <li><strong>用喇叭，不戴耳機。</strong>這樣 Voicely 這類只錄麥克風的 App 也能聽到雙方。遠端的聲音不如直接擷取清楚，所以音量開大一點、環境安靜一點。</li>
+            <li><strong>用第二台裝置。</strong>在 Mac 喇叭旁的 iPhone 或 iPad 上開錄音 App。</li>
+          </ol>
+          <p>
+            不管用哪種方法，都要告訴其他與會者你在錄音。各國和各公司的同意規定不同，逐字稿在本機產生並不改變這一點。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>硬體和速度</h2>
+          <p>
+            這些 App 都是為 Apple 晶片設計的；在 Intel Mac 上，本機轉寫不是不能用就是很慢。較大的模型需要較多記憶體：Whisper Notes 建議 Whisper Large V3 Turbo 用 8 GB、千問 1.7B 用 16 GB。
+          </p>
+          <p>
+            我們在 M4 Mac 上測了 Voicely 用的兩個模型的速度。千問 0.6B 約為實際時間的 24 倍速，一小時錄音約兩分半鐘轉完，記憶體約 2.2 GB；Parakeet Ultra 超過 100 倍速，一小時不到一分鐘。找說話者和在停頓處切分錄音還要另外花一點時間。因為 Voicely 在錄音期間就轉寫，會後通常只需要等最後幾秒；匯入的檔案則要等完整的時間。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>確認錄音真的留在 Mac 上</h2>
+          <p>
+            關掉 Wi-Fi，轉寫一小段錄音，看它能不能完成。再看 App Store 頁面的「App 隱私權」，以及對同時提供雲端模型的 App，確認目前選的是哪個模型。〈<a href="/zh-hant/guides/does-my-transcription-app-upload-audio">怎麼判斷轉寫 App 會不會上傳錄音</a>〉一步步介紹了這些檢查。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>延伸閱讀</h2>
+          <ul>
+            <li><a href="/zh-hant/compare/voicely-vs-whisper-notes">Voicely 與 Whisper Notes 比較</a></li>
+            <li><a href="/zh-hant/compare/voicely-vs-aiko">Voicely 與 Aiko 比較</a></li>
+            <li><a href="/zh-hant/compare/voicely-vs-otter">Voicely 與 Otter 比較</a></li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>關於 Voicely</h2>
+          <p>
+            Voicely 錄下會議，並在你的 Mac、iPhone 或 iPad 上轉成逐字稿，錄音時就標出說話者。免費、不用帳號、沒有伺服器。
+          </p>
+          <div class="button-row">
+            <a class="button-link" href="https://apps.apple.com/tw/app/id6746871154">在 App Store 免費下載</a>
+            <a class="button-link secondary" href="/zh-hant/">認識 Voicely</a>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer-links">
+        <a href="/zh-hant/">首頁</a>
+        <a href="/zh-hant/compare/transcription-apps">轉寫 App 比較</a>
+        <a href="/zh-hant/support">支援</a>
+        <a href="/zh-hant/privacy">隱私權政策</a>
+      </footer>
+    </main>
+  </body>
+</html>

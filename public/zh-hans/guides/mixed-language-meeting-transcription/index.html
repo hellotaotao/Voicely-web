@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中英夹杂的会议怎么转文字稿？语音模型准确度与 App 选择 | Voicely</title>
+    <meta
+      name="description"
+      content="为什么中英夹杂的录音容易漏字或整段写成一种语言？附上 Hugging Face 公开排行榜的中文准确度：Voicely 用的千问模型比 Whisper 准，和各大厂云端服务同一水准。并整理 iPhone 和 Mac 上能处理中英夹杂的 App。"
+    />
+    <link rel="canonical" href="https://voicely.taotao.au/zh-hans/guides/mixed-language-meeting-transcription" />
+    <link rel="stylesheet" href="/legal.css" />
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav-bar" aria-label="主要导览">
+        <a class="brand" href="/zh-hans/" aria-label="Voicely 首页">
+          <span class="brand-mark">◖</span>
+          Voicely
+        </a>
+        <div class="nav-links">
+          <a href="/zh-hans/guides/iphone-offline-meeting-transcription">iPhone 脱机文字稿</a>
+          <a href="/zh-hans/compare/voicely-vs-iphone-voice-memos">语音备忘录比较</a>
+          <a href="/zh-hans/">首页</a>
+        </div>
+      </nav>
+
+      <article class="document article">
+        <p class="eyebrow">教学</p>
+        <h1>中英夹杂的会议怎么转文字稿？</h1>
+        <p class="lede">
+          「这个 feature 下个 sprint 再 review」——很多会议都不只讲一种语言。很多转写工具遇到这种句子会漏掉英文、把英文写成同音中文，或把整段写成同一种语言。差别主要在语音模型怎么决定「现在讲的是哪种语言」。这篇说明原因、附上公开排行榜的准确度，并整理能处理中英夹杂的 App。其中 Voicely 是我们做的。
+        </p>
+        <p class="meta">排行榜数字与各 App 信息于 2026 年 12 月 1 日查证。</p>
+
+        <section class="content-block">
+          <h2>为什么中英夹杂容易转错</h2>
+          <p>
+            不少语音模型会先替一段录音判断「这是哪种语言」，再照那个语言写出文字。判断的单位越大，中英夹杂就越吃亏：
+          </p>
+          <ul>
+            <li><strong>Whisper</strong> 依每段约 30 秒的录音判断语言。判成中文时，英文词常被写成同音字或直接漏掉。使用 Whisper 的 Aiko 在常见问题里就写明，混用多种语言的录音处理得「不可靠」。</li>
+            <li><strong>速度快的小模型</strong>（例如 Whisper Notes 在 iPhone 上处理中文时可选的 SenseVoice）每段录音只判断一种语言。遇到中英夹杂，常把整段当成英文，中文就漏掉了。我们用香港科技大学公开的中英混说对话录音实测，中英夹杂的段落它比千问多错约三成。</li>
+            <li><strong>千问 Qwen3-ASR</strong>（Voicely 使用）创建在大型语言模型上，按讲出来的语言逐字写出，中文和英文可以出现在同一句里。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>Voicely 用的模型准不准？</h2>
+          <p>
+            结论：Voicely 用的千问模型，中文明显比 Whisper 准，和各大厂的云端转写服务在同一个水准。
+          </p>
+          <p>
+            下表取自 Hugging Face 的公开排行榜 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a>（多语言榜的中文项目）。所有模型由排行榜用同一套数据和算法评分。<strong>错字率</strong>是听错、漏掉和多出来的字，占正确答案总字数的比例，<strong>越低越好</strong>。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>模型或服务</th>
+                  <th>在哪里转写</th>
+                  <th>中文错字率</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Microsoft Azure Speech</td>
+                  <td>云端</td>
+                  <td>1.89%</td>
+                </tr>
+                <tr>
+                  <td>千问 Qwen3-ASR 1.7B</td>
+                  <td>本地（Whisper Notes 的 Mac 版提供）</td>
+                  <td>2.12%</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>千问 Qwen3-ASR 0.6B（Voicely 使用）</td>
+                  <td>本地</td>
+                  <td>2.66%</td>
+                </tr>
+                <tr>
+                  <td>OpenAI gpt-transcribe</td>
+                  <td>云端</td>
+                  <td>3.04%</td>
+                </tr>
+                <tr>
+                  <td>AssemblyAI Universal-3.5 Pro</td>
+                  <td>云端</td>
+                  <td>3.09%</td>
+                </tr>
+                <tr>
+                  <td>Speechmatics</td>
+                  <td>云端</td>
+                  <td>3.66%</td>
+                </tr>
+                <tr>
+                  <td>Whisper large-v3</td>
+                  <td>本地</td>
+                  <td>4.78%</td>
+                </tr>
+                <tr>
+                  <td>Whisper large-v3 turbo</td>
+                  <td>本地</td>
+                  <td>5.50%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>会议录音差距更大。</strong>千问团队在<a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B">模型说明</a>里公布了中文会议录音（WenetSpeech meeting）的成绩：千问 0.6B 错 6.88%，Whisper large-v3 错 19.11%，Gemini 2.5 Pro 错 13.47%。这组是千问团队自己测的。</li>
+            <li><strong>更大的模型更准一些。</strong>千问 1.7B 比 0.6B 少错约两成，但需要更多内存（Whisper Notes 建议 16 GB）、速度约慢三倍。Voicely 选 0.6B，是为了 iPhone、iPad 和 Mac 都能用同一个模型。</li>
+            <li><strong>手机上的 Whisper 通常更小。</strong>表中的 Whisper 是最大的版本；App 在 iPhone 上常改用 medium 或 small，准确度只会更低。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>能处理中英夹杂的 App</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>在哪里转写</th>
+                  <th>混说用的模型</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-ours">
+                  <td>Voicely（我们做的）</td>
+                  <td>iPhone、iPad、Mac 本地</td>
+                  <td>千问 0.6B，所有设备相同；英文和欧洲语言的段落另交给 Parakeet Ultra</td>
+                  <td>免费；边录边转、标注说话人；可显示简体或繁体</td>
+                </tr>
+                <tr>
+                  <td>Whisper Notes</td>
+                  <td>iPhone、iPad、Mac 本地</td>
+                  <td>iPhone 上处理中文可选 SenseVoice 或 Whisper；Mac 版另有千问 1.7B（测试版，建议 16 GB 内存）</td>
+                  <td>US$7.99；模型要自己选、需在 App 内下载</td>
+                </tr>
+                <tr>
+                  <td>雅婷逐字稿</td>
+                  <td>云端（录音上传）</td>
+                  <td>未公开</td>
+                  <td>App Store 页面列出中英夹杂与台语；只有 iPhone</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            换句话说，在 iPhone 上，Voicely 的千问比 Whisper Notes 能选的 SenseVoice 和 Whisper 更适合中英夹杂；在 Mac 上，Whisper Notes 的千问 1.7B 比 Voicely 的 0.6B 更准一些，代价是内存和速度。
+          </p>
+          <p>
+            用 Voicely 录中英夹杂的会议，语言选项请选<strong>「中文和其他语言」</strong>。千问输出的是简体字；需要繁体的话，到「设置」的「中文字形」选<strong>繁体（台湾）</strong>或<strong>繁体（香港）</strong>，显示、复制和分享的文字都会换成繁体。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>Voicely 怎么让两个模型分工</h2>
+          <p>
+            千问擅长中文和中英夹杂，但英文不是它最强的；Parakeet Ultra 的英文更准，却完全不会中文。Voicely 两个都装在 App 里，选「中文和其他语言」时这样分工：
+          </p>
+          <ol>
+            <li><strong>录音时，千问转全部内容。</strong>中文、英文和同一句里的中英夹杂都由它写出来，会议进行中就能看到文字。</li>
+            <li><strong>按下停止后，大段英文交给 Parakeet Ultra 重转。</strong>Voicely 找出连续讲英文（或其他欧洲语言）好几分钟的段落，用 Parakeet Ultra 再转一次，换掉千问的文字。中文和夹杂的句子不动，仍是千问的结果。</li>
+            <li><strong>整段录音都是英文时，</strong>全部交给 Parakeet Ultra。</li>
+          </ol>
+          <p>
+            这样中文和夹杂的部分用中文最强的模型，大段英文用英文最强的模型。英文差多少，可以看同一个<a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">排行榜</a>的英文会议录音测试（AMI）：Parakeet Ultra 错 8.42% 的词，千问 0.6B 错 9.33%，Whisper large-v3 错 13.63%。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>台语和粤语呢？</h2>
+          <p>
+            千问 Qwen3-ASR 的<a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B">官方模型说明</a>列出 22 种中文方言，包括粤语和闽南语，Voicely 选「中文和其他语言」时会用到它。不过我们还没有用台语录音实测过，闽南语的训练数据也未必是台湾腔，台语比例高的会议建议先录一段试试。雅婷逐字稿的 App Store 页面则明确列出台语，虽然它在云端转写。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>录音时能做的事</h2>
+          <ul>
+            <li><strong>专有名词和产品名最容易错</strong>，不管哪个模型。会后用搜索找出来统一修正，比逐句校对快。</li>
+            <li><strong>很短的插话最容易错。</strong>一两秒的「对」「好」「然后呢」，不管哪个模型都最常漏掉或听错。</li>
+            <li><strong>手机离讲者近一点</strong>，比换模型更能降低错误率。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>延伸阅读</h2>
+          <ul>
+            <li><a href="/zh-hans/guides/iphone-offline-meeting-transcription">用 iPhone 脱机把会议录音转成文字稿</a></li>
+            <li><a href="/zh-hans/compare/voicely-vs-iphone-voice-memos">iPhone 语音备忘录的文字稿够用吗？</a></li>
+            <li><a href="/zh-hans/compare/voicely-vs-whisper-notes">Voicely 与 Whisper Notes 比较</a></li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>关于 Voicely</h2>
+          <p>
+            Voicely 在 iPhone、iPad 和 Mac 上把会议录音转成文字稿，中英夹杂也能转，录音时就标出说话人。免费、不用账号，录音不会上传。
+          </p>
+          <div class="button-row">
+            <a class="button-link" href="https://apps.apple.com/app/id6746871154">在 App Store 免费下载</a>
+            <a class="button-link secondary" href="/zh-hans/">认识 Voicely</a>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer-links">
+        <a href="/zh-hans/">首页</a>
+        <a href="/zh-hans/guides/iphone-offline-meeting-transcription">iPhone 脱机文字稿</a>
+        <a href="/zh-hans/compare/voicely-vs-iphone-voice-memos">语音备忘录比较</a>
+        <a href="/zh-hans/support">支持</a>
+        <a href="/zh-hans/privacy">隐私政策</a>
+      </footer>
+    </main>
+  </body>
+</html>

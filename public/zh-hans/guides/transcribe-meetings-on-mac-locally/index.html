@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>怎么在 Mac 上本地转写会议录音 | Voicely</title>
+    <meta
+      name="description"
+      content="在 Mac 上转写会议、录音不上传的 App：MacWhisper、Whisper Notes、Aiko 和 Voicely 比较，以及怎么录视频会议、需要什么硬件、转写有多快。"
+    />
+    <link rel="canonical" href="https://voicely.taotao.au/zh-hans/guides/transcribe-meetings-on-mac-locally" />
+    <link rel="stylesheet" href="/legal.css" />
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav-bar" aria-label="主要导览">
+        <a class="brand" href="/zh-hans/" aria-label="Voicely 首页">
+          <span class="brand-mark">◖</span>
+          Voicely
+        </a>
+        <div class="nav-links">
+          <a href="/zh-hans/compare/transcription-apps">App 比较</a>
+          <a href="/zh-hans/support">支持</a>
+          <a href="/zh-hans/">首页</a>
+        </div>
+      </nav>
+
+      <article class="document article">
+        <p class="eyebrow">指南</p>
+        <h1>怎么在 Mac 上本地转写会议录音</h1>
+        <p class="lede">
+          任何搭载 Apple 芯片（M1 或更新）的 Mac，都能在几分钟内把一小时的会议录音转成文字，而且不用把录音送到任何地方。你需要的是一个内置或下载语音模型、并在 Mac 的 GPU 或神经网络引擎上运行它的 App。这篇介绍能做到的 App、怎么录下视频会议和实体会议，以及速度大概多快。其中 Voicely 是我们做的。
+        </p>
+        <p class="meta">各 App 信息取自开发者官网和美国 App Store，2026 年 12 月 1 日查证。</p>
+
+        <section class="content-block">
+          <h2>能在 Mac 上转写的 App</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>价格</th>
+                  <th>语音模型</th>
+                  <th>在线会议</th>
+                  <th>说话人标注</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>MacWhisper</td>
+                  <td>有免费版；Pro 买断 €64</td>
+                  <td>本地的 Whisper、Parakeet 等；也可选用云端服务</td>
+                  <td>能直接录 Zoom、Teams、Webex 和任何 App 的声音</td>
+                  <td>有</td>
+                </tr>
+                <tr>
+                  <td>Whisper Notes</td>
+                  <td>官网版每周 5,000 字内免费，US$14 解锁；Mac App Store 版 US$7.99，含 iPhone 版</td>
+                  <td>内置 Parakeet；可下载 Whisper、SenseVoice、千问 Qwen3-ASR 1.7B（测试版）</td>
+                  <td>Apple 芯片 Mac 上有会议面板和实时文字稿</td>
+                  <td>有，最多 8 人，录完后运行</td>
+                </tr>
+                <tr>
+                  <td>Aiko</td>
+                  <td>US$19–24 买断，所有平台通用</td>
+                  <td>Whisper large，内置</td>
+                  <td>只能转文件和它自己录的音</td>
+                  <td>无</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Voicely（我们做的）</td>
+                  <td>免费</td>
+                  <td>千问 Qwen3-ASR 0.6B 和 Parakeet Ultra，内置</td>
+                  <td>只录麦克风</td>
+                  <td>有，录音时就标出</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>MacWhisper</strong> 是最以 Mac 为内核的选择：能直接录 Zoom、Teams 等 App 的通话，能导入音频和视频，也提供很多本地模型。部分功能需要 Pro；它也能把录音送到你设置的云端服务，处理敏感录音时先确认选的是哪个模型。</li>
+            <li><strong>Whisper Notes</strong> 让你每段录音自己选模型，包括较大的千问 1.7B，官方建议搭配 16 GB 内存。它的 Mac App Store 版也能在 Intel Mac 上运行，只是模型较少。</li>
+            <li><strong>Aiko</strong> 最简单：丢进文件，拿到 Whisper 的文字稿，再导出字幕。需要 macOS 26.6 或更新版本，录音时不转写。</li>
+            <li><strong>Voicely</strong> 边录边转并标注说话人，支持约 30 种语言，包括中英夹杂的会议，并通过 iCloud 和你的 iPhone、iPad 同步笔记。需要 macOS 15 和 Apple 芯片，只录麦克风听到的声音。</li>
+          </ul>
+          <p>
+            macOS 也内置「实时字幕」（「系统设置」&gt;「辅助功能」），能在本地为 Mac 上播放的任何声音实时加上字幕。它是用来边听边看的，不是用来保存会议文字稿的。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>录视频会议和实体会议</h2>
+          <p>
+            围着桌子开的会，上面任何一个 App 都可以：把 MacBook 放在桌子中间，靠近说话小声的人一点，然后开始录音。
+          </p>
+          <p>
+            视频会议不一样，因为其他人的声音是从 Mac 播出来的，不是进到麦克风的。有三种方法能录到双方：
+          </p>
+          <ol>
+            <li><strong>用能录 App 声音的 App。</strong>MacWhisper 能直接从 Zoom、Teams 等 App 截取通话声音，远程讲者录得最清楚。</li>
+            <li><strong>用喇叭，不戴耳机。</strong>这样 Voicely 这类只录麦克风的 App 也能听到双方。远程的声音不如直接截取清楚，所以音量开大一点、环境安静一点。</li>
+            <li><strong>用第二台设备。</strong>在 Mac 喇叭旁的 iPhone 或 iPad 上开录音 App。</li>
+          </ol>
+          <p>
+            不管用哪种方法，都要告诉其他与会者你在录音。各国和各公司的同意规定不同，文字稿在本地产生并不改变这一点。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>硬件和速度</h2>
+          <p>
+            这些 App 都是为 Apple 芯片设计的；在 Intel Mac 上，本地转写不是不能用就是很慢。较大的模型需要较多内存：Whisper Notes 建议 Whisper Large V3 Turbo 用 8 GB、千问 1.7B 用 16 GB。
+          </p>
+          <p>
+            我们在 M4 Mac 上测了 Voicely 用的两个模型的速度。千问 0.6B 约为实际时间的 24 倍速，一小时录音约两分半钟转完，内存约 2.2 GB；Parakeet Ultra 超过 100 倍速，一小时不到一分钟。找说话人和在停顿处切分录音还要另外花一点时间。因为 Voicely 在录音期间就转写，会后通常只需要等最后几秒；导入的文件则要等完整的时间。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>确认录音真的留在 Mac 上</h2>
+          <p>
+            关掉 Wi-Fi，转写一小段录音，看它能不能完成。再看 App Store 页面的「App 隐私」，以及对同时提供云端模型的 App，确认目前选的是哪个模型。〈<a href="/zh-hans/guides/does-my-transcription-app-upload-audio">怎么判断转写 App 会不会上传录音</a>〉一步步介绍了这些检查。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>延伸阅读</h2>
+          <ul>
+            <li><a href="/zh-hans/compare/voicely-vs-whisper-notes">Voicely 与 Whisper Notes 比较</a></li>
+            <li><a href="/zh-hans/compare/voicely-vs-aiko">Voicely 与 Aiko 比较</a></li>
+            <li><a href="/zh-hans/compare/voicely-vs-otter">Voicely 与 Otter 比较</a></li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>关于 Voicely</h2>
+          <p>
+            Voicely 录下会议，并在你的 Mac、iPhone 或 iPad 上转成文字稿，录音时就标出说话人。免费、不用账号、没有服务器。
+          </p>
+          <div class="button-row">
+            <a class="button-link" href="https://apps.apple.com/app/id6746871154">在 App Store 免费下载</a>
+            <a class="button-link secondary" href="/zh-hans/">认识 Voicely</a>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer-links">
+        <a href="/zh-hans/">首页</a>
+        <a href="/zh-hans/compare/transcription-apps">转写 App 比较</a>
+        <a href="/zh-hans/support">支持</a>
+        <a href="/zh-hans/privacy">隐私政策</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/zh-tw/guides/mixed-chinese-english-meeting-transcription", "destination": "/zh-hant/guides/mixed-language-meeting-transcription", "permanent": true },
+    { "source": "/zh-tw/:path*", "destination": "/zh-hant/:path*", "permanent": true }
+  ]
+}

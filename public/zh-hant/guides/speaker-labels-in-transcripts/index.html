@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>怎麼在會議逐字稿裡區分說話者 | Voicely</title>
+    <meta
+      name="description"
+      content="說話者標示是怎麼做出來的、哪些 iPhone 和 Mac 轉寫 App 有這個功能、在哪些情況會出錯，以及怎麼錄音才能讓每個人都被標對。"
+    />
+    <link rel="canonical" href="https://voicely.taotao.au/zh-hant/guides/speaker-labels-in-transcripts" />
+    <link rel="stylesheet" href="/legal.css" />
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav-bar" aria-label="主要導覽">
+        <a class="brand" href="/zh-hant/" aria-label="Voicely 首頁">
+          <span class="brand-mark">◖</span>
+          Voicely
+        </a>
+        <div class="nav-links">
+          <a href="/zh-hant/compare/transcription-apps">App 比較</a>
+          <a href="/zh-hant/support">支援</a>
+          <a href="/zh-hant/">首頁</a>
+        </div>
+      </nav>
+
+      <article class="document article">
+        <p class="eyebrow">指南</p>
+        <h1>怎麼在會議逐字稿裡區分說話者</h1>
+        <p class="lede">
+          沒有說話者的逐字稿是一整片文字：看得出決定了什麼，卻看不出是誰同意的。說話者標示把每一段標上說話的人。這篇說明 App 怎麼做出這些標示、哪些 iPhone 和 Mac App 有這個功能，以及怎麼錄音才能標得準。文中提到的 Voicely 是我們做的。
+        </p>
+        <p class="meta">各 App 資訊取自開發者官網和 App Store 頁面，2026 年 12 月 1 日查證。</p>
+
+        <section class="content-block">
+          <h2>兩件不同的事：分開聲音，和叫出名字</h2>
+          <p>
+            <strong>說話者分離</strong>回答「誰在什麼時候說話」，但不知道任何人的名字。模型聽完錄音，發現聲音換人時就記下來，再把同一個聲音的段落歸在一起：說話者 1、說話者 2、說話者 3。所有有說話者標示的 App 都會做這一步。
+          </p>
+          <p>
+            <strong>說話者辨識</strong>則是替這些群組加上真名。要嘛你自己把「說話者 1」改成「Maria」，要嘛 App 認出它以前學過的聲音，例如 Otter 在你標記某人之後就會這樣做。跨會議自動叫出名字，需要保存每個人的聲紋，這也是它多半出現在有帳號的雲端服務裡的原因之一。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>哪些 App 有說話者標示</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>在哪裡執行</th>
+                  <th>說話者標示</th>
+                  <th>什麼時候</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Otter</td>
+                  <td>雲端</td>
+                  <td>有，標記後可按姓名辨識</td>
+                  <td>會議中和會議後</td>
+                </tr>
+                <tr>
+                  <td>雅婷逐字稿</td>
+                  <td>雲端</td>
+                  <td>有，「標示發話人的逐字稿」</td>
+                  <td>轉寫時</td>
+                </tr>
+                <tr>
+                  <td>MacWhisper</td>
+                  <td>Mac</td>
+                  <td>有，自動辨識說話者</td>
+                  <td>轉寫時</td>
+                </tr>
+                <tr>
+                  <td>Whisper Notes</td>
+                  <td>iPhone、iPad、Mac</td>
+                  <td>有，最多 8 人</td>
+                  <td>錄完後手動執行</td>
+                </tr>
+                <tr>
+                  <td>Aiko</td>
+                  <td>iPhone、iPad、Mac</td>
+                  <td>無</td>
+                  <td>—</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Voicely（我們做的）</td>
+                  <td>iPhone、iPad、Mac</td>
+                  <td>有，編號標出，可在筆記裡改名</td>
+                  <td>錄音時，匯入的檔案也有</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Apple 對語音備忘錄和備忘錄逐字稿的說明文件沒有提到說話者標示。需要的話，請用上面的 App。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>邊錄邊標，還是錄完再標</h2>
+          <p>
+            替錄好的檔案標說話者，對模型來說比較容易：它可以先聽完整場會議，再決定總共有幾個人。邊錄邊標則要隨著會議進行做決定，只知道接下來幾秒的內容。
+          </p>
+          <p>
+            Voicely 用 Nemotron 3 邊錄邊標。這個說話者模型會針對每 10 毫秒的錄音，估計每個聲音正在說話的機率。每一小段錄音轉寫後，就歸給那段時間在說話的人；Voicely 也會在換人的地方切開錄音，讓同一段很少混到兩個人。結果是你在會議中看到的逐字稿就已經分好了輪次。其他 App 則是在錄好的檔案上另外跑一次說話者分離，多花一個步驟，但可以自己選擇什麼時候花這個時間。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>說話者標示在哪些情況會出錯</h2>
+          <ul>
+            <li><strong>很短的插話。</strong>「對」「是啊，沒錯」、兩秒鐘的提問。這些對語音模型和說話者模型都很難。我們用錄好的對話測試，不到三秒的輪次轉寫錯誤明顯比其他部分多，不管怎麼切分錄音都一樣。</li>
+            <li><strong>多人同時說話。</strong>重疊說話其實沒有感覺上那麼多：我們量過的四段真實對話裡，兩人以上同時說話只佔 0.5% 到 4% 的時間。但這些時候標示和文字都最容易出錯。</li>
+            <li><strong>同一個人被拆成兩個。</strong>說話者離麥克風越來越遠，或語氣突然改變，可能被當成新的說話者。把兩個標示改成同一個名字，就能看出是同一人。</li>
+            <li><strong>距離。</strong>長桌另一頭小聲的人，留給模型的資訊很少。距離相同、聲音又相近的兩個人最難分。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>怎麼錄音才能標得準</h2>
+          <ol>
+            <li><strong>裝置放在中間，</strong>不要放在最大聲的人面前。距離相近，每個人的音量就差不多。</li>
+            <li><strong>請大家一開始先說自己的名字。</strong>只要十秒，之後改標示就很容易。</li>
+            <li><strong>視訊會議時，</strong>如果 App 支援就直接擷取會議的聲音，不然就用喇叭播放、不戴耳機，讓麥克風聽到所有人。</li>
+            <li><strong>避免旁邊有人聊天或放音樂。</strong>房間裡的第二場對話會變成另一批說話者。</li>
+            <li><strong>看一下最初幾分鐘。</strong>用邊錄邊標的 App 時，最初幾輪對話後看一眼逐字稿。如果兩個人被當成一個，把裝置移近比較小聲的那位。</li>
+          </ol>
+        </section>
+
+        <section class="content-block">
+          <h2>延伸閱讀</h2>
+          <ul>
+            <li><a href="/zh-hant/compare/voicely-vs-whisper-notes">Voicely 與 Whisper Notes 比較</a></li>
+            <li><a href="/zh-hant/compare/voicely-vs-otter">Voicely 與 Otter 比較</a></li>
+            <li><a href="/zh-hant/guides/transcribe-meetings-on-mac-locally">在 Mac 上本機轉寫會議錄音</a></li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>關於 Voicely</h2>
+          <p>
+            Voicely 錄下會議，並在你的 iPhone、iPad 或 Mac 上轉成逐字稿，文字出現的同時就標出是誰在說話。免費、不用帳號、沒有伺服器。
+          </p>
+          <div class="button-row">
+            <a class="button-link" href="https://apps.apple.com/tw/app/id6746871154">在 App Store 免費下載</a>
+            <a class="button-link secondary" href="/zh-hant/">認識 Voicely</a>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer-links">
+        <a href="/zh-hant/">首頁</a>
+        <a href="/zh-hant/compare/transcription-apps">轉寫 App 比較</a>
+        <a href="/zh-hant/support">支援</a>
+        <a href="/zh-hant/privacy">隱私權政策</a>
+      </footer>
+    </main>
+  </body>
+</html>

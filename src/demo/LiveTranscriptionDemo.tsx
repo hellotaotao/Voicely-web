@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import './demo.css'
+import type { Locale } from '../locale'
+import { type DemoCopy, DemoCopyContext, demoCopy } from './demoCopy'
 import {
   BackIcon,
   BubbleIcon,
@@ -32,8 +34,6 @@ import {
   STILL_TIME,
   finishedTitle,
   frameAt,
-  recordingTitle,
-  sentences,
 } from './liveTranscriptionTimeline'
 
 /** Design sizes in points, matching the app's Mac window and an iPhone screen. */
@@ -43,12 +43,6 @@ const COMPACT_BREAKPOINT = 640
 /** Room around the canvas for its shadow. */
 const PAD = 28
 
-const olderNotes = [
-  { title: '季度规划会', when: '6 Nov 2026 at 15:57', length: '72m 0s', folder: 'work', preview: '这个季度我们主要做三件事：iPad 版上线、改进新用户引导，还有把客服的回复时间压到一天以内。' },
-  { title: 'Q3 Vendor Review', when: '5 Nov 2026 at 15:57', length: '52m 20s', folder: 'clients', preview: 'Thanks for joining. We want to go through the Q3 delivery numbers first and then talk about the renewal.' },
-  { title: 'Hiring Debrief', when: '4 Nov 2026 at 15:57', length: '24m 20s', folder: 'work', preview: "Let's go around the room. Overall I'd say strong yes on the technical side. 沟通方面我觉得也不错。" },
-  { title: 'Client Call: Onboarding Plan', when: '2 Nov 2026 at 15:57', length: '38m 10s', folder: 'clients', preview: "We'd like to roll this out to two teams first, about forty people, and then the rest of the office." },
-]
 
 const cursorSpots: Record<'wide' | 'compact', Record<CursorSpot, [number, number]>> = {
   wide: { rest: [720, 420], record: [280, 558], aside: [560, 470], stop: [280, 558], away: [700, 420] },
@@ -74,7 +68,8 @@ function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
 
-export function LiveTranscriptionDemo() {
+export function LiveTranscriptionDemo({ locale = 'en' }: { locale?: Locale }) {
+  const copy = demoCopy[locale]
   const stageRef = useRef<HTMLDivElement>(null)
   const [stageWidth, setStageWidth] = useState(0)
   const [visible, setVisible] = useState(true)
@@ -109,12 +104,13 @@ export function LiveTranscriptionDemo() {
   const scale = stageWidth > 0 ? Math.min(1, (stageWidth - 2 * PAD) / design.width) : 1
 
   return (
+    <DemoCopyContext.Provider value={copy}>
     <div
       ref={stageRef}
       className="demo-stage"
       style={{ height: stageWidth > 0 ? design.height * scale + 2 * PAD : undefined }}
       role="img"
-      aria-label="Animation: Voicely starts recording a meeting, and the transcript appears sentence by sentence while people talk, switching between English and Chinese. When the recording stops, the note is finished with its transcript."
+      aria-label={copy.ariaLabel}
     >
       <div
         className={`demo-canvas ${compact ? 'is-compact' : 'is-wide'} ${frame.fadingOut ? 'is-fading' : ''}`}
@@ -125,6 +121,7 @@ export function LiveTranscriptionDemo() {
         {!reduced && <Cursor frame={frame} layout={compact ? 'compact' : 'wide'} />}
       </div>
     </div>
+    </DemoCopyContext.Provider>
   )
 }
 
@@ -193,26 +190,27 @@ function CompactScreen({ frame }: { frame: DemoFrame }) {
 }
 
 function Library({ frame }: { frame: DemoFrame }) {
+  const t = useContext(DemoCopyContext)
   const hasNote = frame.phase !== 'idle'
   return (
     <>
       <div className="demo-sidebar-head">
         <span className="demo-round-button"><GearIcon /></span>
         <strong>Voicely</strong>
-        <span className="demo-pill-button">Edit</span>
+        <span className="demo-pill-button">{t.edit}</span>
         <span className="demo-round-button"><SidebarIcon /></span>
       </div>
-      <div className="demo-search"><SearchIcon /> Search recordings</div>
+      <div className="demo-search"><SearchIcon /> {t.searchRecordings}</div>
       <div className="demo-folders">
-        <FolderChip label="All" kind="all" />
-        <FolderChip label="No Folder" kind="unfiled" />
-        <FolderChip label="Work" kind="work" />
-        <FolderChip label="Clients" kind="clients" />
-        <FolderChip label="New" kind="new" />
+        <FolderChip label={t.all} kind="all" />
+        <FolderChip label={t.noFolder} kind="unfiled" />
+        <FolderChip label={t.work} kind="work" />
+        <FolderChip label={t.clients} kind="clients" />
+        <FolderChip label={t.newFolder} kind="new" />
       </div>
       <div className={`demo-list ${hasNote ? 'has-new-note' : ''}`}>
         <NewNoteRow frame={frame} />
-        {olderNotes.map((note) => (
+        {t.olderNotes.map((note) => (
           <div className="demo-row" key={note.title}>
             <div className="demo-row-head">
               <span className={`demo-dot is-${note.folder}`} />
@@ -238,56 +236,58 @@ function FolderChip({ label, kind }: { label: string; kind: 'all' | 'unfiled' | 
   )
 }
 
-function liveText(frame: DemoFrame) {
-  return sentences.slice(0, frame.visibleSentences).map((sentence) => sentence.text).join(' ')
+function liveText(frame: DemoFrame, texts: string[]) {
+  return texts.slice(0, frame.visibleSentences).join(' ')
 }
 
 function NewNoteRow({ frame }: { frame: DemoFrame }) {
-  const text = liveText(frame)
+  const t = useContext(DemoCopyContext)
+  const text = liveText(frame, t.sentences)
   const recording = frame.phase === 'recording'
   return (
     <div className="demo-row is-selected is-new">
       <div className="demo-row-head">
         <span className="demo-dot is-unfiled" />
-        <strong>{frame.phase === 'done' ? finishedTitle : recordingTitle}</strong>
+        <strong>{frame.phase === 'done' ? finishedTitle : t.recordingTitle}</strong>
         {recording ? (
           text ? (
-            <span className="demo-badge is-accent"><WaveIcon /> Live transcript</span>
+            <span className="demo-badge is-accent"><WaveIcon /> {t.liveTranscript}</span>
           ) : (
-            <span className="demo-badge is-danger"><RecordIcon /> Recording</span>
+            <span className="demo-badge is-danger"><RecordIcon /> {t.recording}</span>
           )
         ) : frame.phase === 'finishing' ? (
-          <span className="demo-badge is-accent"><WaveIcon /> Finalizing</span>
+          <span className="demo-badge is-accent"><WaveIcon /> {t.finalizing}</span>
         ) : (
           <span className="demo-row-length"><WaveIcon size={10} /> {frame.elapsed}s</span>
         )}
       </div>
-      <div className="demo-row-when">7 Nov 2026 at 10:02</div>
-      <p>{text || 'Recording… waiting for the first live transcript.'}</p>
+      <div className="demo-row-when">{t.recordingWhen}</div>
+      <p>{text || t.waiting}</p>
     </div>
   )
 }
 
 function Placeholder() {
+  const t = useContext(DemoCopyContext)
   return (
     <div className="demo-placeholder">
       <span><WaveIcon size={22} /></span>
-      <strong>Select a recording</strong>
-      <small>Choose a note or start a new recording.</small>
+      <strong>{t.selectRecording}</strong>
+      <small>{t.chooseNote}</small>
     </div>
   )
 }
 
-function badges(frame: DemoFrame) {
+function badges(frame: DemoFrame, t: DemoCopy) {
   if (frame.phase === 'recording') {
     const clock = `00:${String(frame.elapsed).padStart(2, '0')}`
     return (
       <>
         <span className="demo-badge is-neutral"><ClockIcon /> {clock}</span>
         {frame.visibleSentences > 0 ? (
-          <span className="demo-badge is-accent"><WaveIcon /> Live transcript</span>
+          <span className="demo-badge is-accent"><WaveIcon /> {t.liveTranscript}</span>
         ) : (
-          <span className="demo-badge is-danger"><RecordIcon /> Recording</span>
+          <span className="demo-badge is-danger"><RecordIcon /> {t.recording}</span>
         )}
       </>
     )
@@ -296,14 +296,14 @@ function badges(frame: DemoFrame) {
     return (
       <>
         <span className="demo-badge is-neutral"><ClockIcon /> {frame.elapsed}s</span>
-        <span className="demo-badge is-accent"><WaveIcon /> Finalizing</span>
+        <span className="demo-badge is-accent"><WaveIcon /> {t.finalizing}</span>
       </>
     )
   }
   return (
     <>
       <span className="demo-badge is-neutral"><ClockIcon /> {frame.elapsed}s</span>
-      <span className="demo-badge is-success"><CheckIcon /> Transcript</span>
+      <span className="demo-badge is-success"><CheckIcon /> {t.transcript}</span>
       <span className="demo-badge is-info"><ChipIcon /> Qwen3 ASR 0.6B</span>
       <span className="demo-badge is-info"><BubbleIcon /> Parakeet</span>
     </>
@@ -313,17 +313,18 @@ function badges(frame: DemoFrame) {
 const playerBars = Array.from({ length: 64 }, (_, index) => 0.45 + 0.55 * Math.abs(Math.sin(index * 1.7) * Math.cos(index * 0.37)))
 
 function NoteDetail({ frame, compact = false }: { frame: DemoFrame; compact?: boolean }) {
+  const t = useContext(DemoCopyContext)
   const done = frame.phase === 'done'
   return (
     <div className="demo-note">
       <div className="demo-note-head">
         <div>
-          <h3>{done ? finishedTitle : recordingTitle}</h3>
-          <div className="demo-note-when">7 Nov 2026 at 10:02</div>
+          <h3>{done ? finishedTitle : t.recordingTitle}</h3>
+          <div className="demo-note-when">{t.recordingWhen}</div>
         </div>
-        {!compact && <span className="demo-edit"><PencilIcon /> Edit</span>}
+        {!compact && <span className="demo-edit"><PencilIcon /> {t.edit}</span>}
       </div>
-      <div className="demo-badges">{badges(frame)}</div>
+      <div className="demo-badges">{badges(frame, t)}</div>
       <div className={`demo-player ${done ? 'is-shown' : ''}`}>
         <div className="demo-player-bars">
           {playerBars.slice(0, compact ? 30 : 64).map((height, index) => (
@@ -338,22 +339,22 @@ function NoteDetail({ frame, compact = false }: { frame: DemoFrame; compact?: bo
       </div>
       <div className="demo-card">
         <div className="demo-card-head">
-          <strong>Transcription</strong>
+          <strong>{t.transcription}</strong>
           {done && (
             <span className="demo-card-actions">
               <span><CopyIcon /></span>
               <span><ShareIcon /></span>
-              {!compact && <span className="is-wide"><RetryIcon /> Re-transcribe</span>}
+              {!compact && <span className="is-wide"><RetryIcon /> {t.retranscribe}</span>}
             </span>
           )}
         </div>
         <p className="demo-transcript">
           {frame.visibleSentences === 0 ? (
-            <span className="demo-waiting">Recording… waiting for the first live transcript.</span>
+            <span className="demo-waiting">{t.waiting}</span>
           ) : (
-            sentences.slice(0, frame.visibleSentences).map((sentence, index) => (
+            t.sentences.slice(0, frame.visibleSentences).map((text, index) => (
               <span key={index} className={index === frame.arrivingSentence ? 'is-arriving' : undefined}>
-                {sentence.text}{' '}
+                {text}{' '}
               </span>
             ))
           )}
@@ -364,6 +365,7 @@ function NoteDetail({ frame, compact = false }: { frame: DemoFrame; compact?: bo
 }
 
 function RecordingBar({ frame }: { frame: DemoFrame }) {
+  const t = useContext(DemoCopyContext)
   const recording = frame.phase === 'recording'
   return (
     <div className="demo-bar">
@@ -387,8 +389,8 @@ function RecordingBar({ frame }: { frame: DemoFrame }) {
           <div className="demo-language">
             <span className="demo-language-dot" />
             <span>
-              <small>Language</small>
-              All languages
+              <small>{t.language}</small>
+              {t.allLanguages}
             </span>
             <UpDownIcon />
           </div>

@@ -102,6 +102,7 @@ ol {
 
 h1 {
   max-width: 760px;
+  text-wrap: balance;
   margin-bottom: 18px;
   font-size: clamp(46px, 8vw, 84px);
   font-weight: 800;
@@ -270,4 +271,27 @@ ol {
 
 .table-wrap tr.is-ours td {
   background: #f6f2ec;
+}
+
+/* Language switch, added to every page's navigation bar by scripts/link-languages.mjs */
+.lang-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: #8a827a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lang-switch a {
+  color: #55504a;
+  text-decoration: none;
+}
+
+.lang-switch a:hover {
+  color: #111111;
+}
+
+.lang-switch [aria-current] {
+  color: #111111;
 }

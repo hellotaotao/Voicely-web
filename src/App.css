@@ -61,6 +61,29 @@
   color: #111111;
 }
 
+.lang-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-left: auto;
+  color: #8a827a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lang-switch a {
+  color: #55504a;
+  text-decoration: none;
+}
+
+.lang-switch a:hover {
+  color: #111111;
+}
+
+.lang-switch [aria-current] {
+  color: #111111;
+}
+
 .nav-cta,
 .primary-button,
 .secondary-button {
@@ -103,6 +126,16 @@
   margin: 0;
   letter-spacing: -0.045em;
   line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* Chinese headings read cramped with the tight Latin tracking and leading. */
+:lang(zh) .hero-copy h1,
+:lang(zh) .section-heading h2,
+:lang(zh) .proof-section h2,
+:lang(zh) .final-cta h2 {
+  letter-spacing: 0;
+  line-height: 1.15;
 }
 
 .hero-copy h1 {
