@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本機語音辨識模型比較：千問、Parakeet、Whisper、SenseVoice | Voicely</title>
+    <meta
+      name="description"
+      content="iPhone 和 Mac 上的轉寫 App 大多用這幾個開源語音模型。用 Hugging Face 公開排行榜比較千問 Qwen3-ASR、Parakeet、Whisper 在中文、英文和歐洲語言上的錯誤率，以及哪些 App 用哪個模型。"
+    />
+    <link rel="canonical" href="https://voicely.taotao.au/zh-hant/compare/speech-recognition-models" />
+    <link rel="stylesheet" href="/legal.css" />
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="nav-bar" aria-label="主要導覽">
+        <a class="brand" href="/zh-hant/" aria-label="Voicely 首頁">
+          <span class="brand-mark">◖</span>
+          Voicely
+        </a>
+        <div class="nav-links">
+          <a href="/zh-hant/compare/transcription-apps">App 比較</a>
+          <a href="/zh-hant/support">支援</a>
+          <a href="/zh-hant/">首頁</a>
+        </div>
+      </nav>
+
+      <article class="document article">
+        <p class="eyebrow">比較</p>
+        <h1>本機語音辨識模型比較：千問、Parakeet、Whisper、SenseVoice</h1>
+        <p class="lede">
+          iPhone 和 Mac 上能離線轉寫的 App，背後大多是同幾個開源語音模型。介面各家不同，但轉得準不準，主要看用的是哪個模型、用在哪種語言。這篇用 Hugging Face 公開排行榜的數字比較這些模型，並列出哪些 App 用哪個。我們做的 Voicely 用其中兩個：千問 Qwen3-ASR 0.6B 和 Parakeet Ultra。
+        </p>
+        <p class="meta">排行榜數字和 App 資訊於 2026 年 12 月 1 日查證。</p>
+
+        <section class="content-block">
+          <h2>四個模型一覽</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>模型</th>
+                  <th>開發者</th>
+                  <th>大小（參數）</th>
+                  <th>語言</th>
+                  <th>用在哪些 App</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>千問 Qwen3-ASR 0.6B / 1.7B</td>
+                  <td>阿里巴巴通義千問團隊</td>
+                  <td>6 億 / 17 億</td>
+                  <td>30 種語言，另列 22 種中文方言</td>
+                  <td>Voicely（0.6B）；Whisper Notes 的 Mac 版（1.7B，測試版）</td>
+                </tr>
+                <tr>
+                  <td>Parakeet TDT 0.6B v3 / Parakeet Ultra</td>
+                  <td>NVIDIA；Ultra 由 moondream 以 v3 為基礎再訓練</td>
+                  <td>6 億</td>
+                  <td>英文和 24 種歐洲語言，不會中文</td>
+                  <td>Voicely（Ultra）；Whisper Notes（未說明版本）；MacWhisper</td>
+                </tr>
+                <tr>
+                  <td>Whisper large-v3 / turbo / small</td>
+                  <td>OpenAI</td>
+                  <td>15.5 億 / 8 億 / 2.4 億</td>
+                  <td>約 100 種</td>
+                  <td>Aiko（Mac 用 large-v2，iPhone 用 medium 或 small）；Whisper Notes；MacWhisper</td>
+                </tr>
+                <tr>
+                  <td>SenseVoice Small</td>
+                  <td>阿里巴巴 FunAudioLLM</td>
+                  <td>約 2.3 億</td>
+                  <td>普通話、粵語、英文、日文、韓文</td>
+                  <td>Whisper Notes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="content-block">
+          <h2>排行榜成績</h2>
+          <p>
+            下表取自 Hugging Face 公開排行榜 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a>。排行榜用同一批錄音、同一套算法評分所有模型。錯誤率是聽錯、漏掉和多出來的字詞所佔的比例（中文按字，其他語言按詞），<strong>越低越好</strong>。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>模型</th>
+                  <th>中文</th>
+                  <th>英文平均</th>
+                  <th>英文會議（AMI）</th>
+                  <th>德文</th>
+                  <th>法文</th>
+                  <th>西班牙文</th>
+                  <th>荷蘭文</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>千問 1.7B</td>
+                  <td>2.12%</td>
+                  <td>6.15%</td>
+                  <td>8.31%</td>
+                  <td>3.88%</td>
+                  <td>5.63%</td>
+                  <td>3.70%</td>
+                  <td>7.89%</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>千問 0.6B（Voicely）</td>
+                  <td>2.66%</td>
+                  <td>7.07%</td>
+                  <td>9.33%</td>
+                  <td>6.65%</td>
+                  <td>8.74%</td>
+                  <td>5.72%</td>
+                  <td>13.50%</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Parakeet Ultra（Voicely）</td>
+                  <td>不支援</td>
+                  <td>6.56%</td>
+                  <td>8.42%</td>
+                  <td>3.78%</td>
+                  <td>5.01%</td>
+                  <td>3.40%</td>
+                  <td>6.69%</td>
+                </tr>
+                <tr>
+                  <td>Parakeet TDT 0.6B v3</td>
+                  <td>不支援</td>
+                  <td>7.04%</td>
+                  <td>9.42%</td>
+                  <td>4.12%</td>
+                  <td>5.40%</td>
+                  <td>3.71%</td>
+                  <td>7.53%</td>
+                </tr>
+                <tr>
+                  <td>Whisper large-v3</td>
+                  <td>4.78%</td>
+                  <td>8.24%</td>
+                  <td>13.63%</td>
+                  <td>4.00%</td>
+                  <td>6.24%</td>
+                  <td>3.35%</td>
+                  <td>4.43%</td>
+                </tr>
+                <tr>
+                  <td>Whisper large-v3 turbo</td>
+                  <td>5.50%</td>
+                  <td>8.75%</td>
+                  <td>13.88%</td>
+                  <td>6.12%</td>
+                  <td>6.74%</td>
+                  <td>3.85%</td>
+                  <td>5.69%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            SenseVoice 不在排行榜上。排行榜也測了 Microsoft、OpenAI、AssemblyAI 等雲端服務，見〈<a href="/zh-hant/compare/voicely-vs-otter">Voicely 與 Otter 比較</a>〉。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>怎麼看這些數字</h2>
+          <ul>
+            <li><strong>中文：千問明顯領先。</strong>千問 0.6B 錯 2.66% 的字，Whisper large-v3 錯 4.78%，少錯約四成；更大的 1.7B 又再少一些。</li>
+            <li><strong>英文：Parakeet Ultra 和千問 1.7B 最好。</strong>英文會議錄音上，Parakeet Ultra 錯 8.42% 的詞，Whisper large-v3 錯 13.63%。</li>
+            <li><strong>歐洲語言：千問 0.6B 較弱，Parakeet Ultra 和 Whisper 互有勝負。</strong>德文、法文是 Parakeet Ultra 好，西班牙文兩者差不多，荷蘭文則是 Whisper large-v3 明顯好。</li>
+            <li><strong>大不一定好。</strong>Whisper large-v3 有 15.5 億參數，在中文和英文上卻輸給 6 億參數的千問和 Parakeet。手機上能跑的 Whisper 版本通常更小，準確度只會更低。</li>
+            <li><strong>中英夾雜排行榜沒有測。</strong>我們用香港科技大學公開的中英混說對話語料 ASCEND 實測，中英夾雜的段落 SenseVoice 比千問 0.6B 多錯約三成，原因是它每段錄音只判斷一種語言，常把整段當成英文而漏掉中文。Whisper 也是每 30 秒左右判斷一次語言。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>速度和記憶體</h2>
+          <p>
+            排行榜在伺服器 GPU 上測速，數字和手機、Mac 上不同，但能看出相對快慢：Parakeet 系列最快，千問和 Whisper large-v3 慢一些。我們在 M4 Mac 上實測，千問 0.6B 約為實際時間的 24 倍速（一小時錄音約兩分半鐘），記憶體約 2.2 GB；Parakeet Ultra 超過 100 倍速。千問 1.7B 比 0.6B 慢約三倍、記憶體約 3.5 GB，Whisper Notes 建議搭配 16 GB 記憶體的 Mac。
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>對選 App 的意義</h2>
+          <ul>
+            <li><strong>Voicely</strong> 把兩個模型都裝在 App 裡並自動分工：錄音時千問轉全部內容，包括中英夾雜；按下停止後，連續講英文（或其他歐洲語言）好幾分鐘的段落交給 Parakeet Ultra 重轉。中文和夾雜用中文最強的模型，大段英文用英文最強的模型。</li>
+            <li><strong>Whisper Notes</strong> 讓你自己選模型：Mac 上有千問 1.7B 可選，最準但最吃記憶體；iPhone 上處理中文只能選 SenseVoice 或 Whisper。</li>
+            <li><strong>Aiko</strong> 只用 Whisper，語言最多，但中英夾雜官方寫明處理得不可靠。</li>
+            <li><strong>MacWhisper</strong> 提供 Whisper、Parakeet 等多個模型，能錄下 Zoom 等 App 的聲音，只有 Mac 版。</li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>延伸閱讀</h2>
+          <ul>
+            <li><a href="/zh-hant/guides/mixed-language-meeting-transcription">中英夾雜的會議怎麼轉逐字稿？</a></li>
+            <li><a href="/zh-hant/compare/voicely-vs-whisper-notes">Voicely 與 Whisper Notes 比較</a></li>
+            <li><a href="/zh-hant/compare/transcription-apps">iPhone 與 Mac 轉寫 App 總比較</a></li>
+          </ul>
+        </section>
+
+        <section class="content-block">
+          <h2>關於 Voicely</h2>
+          <p>
+            Voicely 用千問 Qwen3-ASR 0.6B 和 Parakeet Ultra，在 iPhone、iPad 和 Mac 上把會議錄音轉成逐字稿，錄音時就標出說話者。免費、不用帳號，錄音不會上傳。
+          </p>
+          <div class="button-row">
+            <a class="button-link" href="https://apps.apple.com/tw/app/id6746871154">在 App Store 免費下載</a>
+            <a class="button-link secondary" href="/zh-hant/">認識 Voicely</a>
+          </div>
+        </section>
+      </article>
+
+      <footer class="footer-links">
+        <a href="/zh-hant/">首頁</a>
+        <a href="/zh-hant/compare/transcription-apps">轉寫 App 比較</a>
+        <a href="/zh-hant/support">支援</a>
+        <a href="/zh-hant/privacy">隱私權政策</a>
+      </footer>
+    </main>
+  </body>
+</html>
