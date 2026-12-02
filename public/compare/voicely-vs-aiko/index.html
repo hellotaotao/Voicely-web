@@ -39,7 +39,7 @@
           <h2>The short answer</h2>
           <ul>
             <li><strong>Pick Aiko</strong> if you mostly transcribe files you already have (interviews, podcasts, videos), want subtitle, JSON or CSV export, or want Whisper's roughly 100 languages.</li>
-            <li><strong>Pick Voicely</strong> if you record meetings and want to read along while they happen, need to know who said what, want notes synced between iPhone and Mac, or are on iOS 18 or macOS 15 and do not plan to update.</li>
+            <li><strong>Pick Voicely</strong> if you record meetings and want to read along while they happen, need to know who said what, want notes synced between iPhone and Mac, or are on iOS 18 or macOS 15 and do not plan to update. It also suits meetings that mix Chinese and English.</li>
           </ul>
         </section>
 
@@ -131,7 +131,7 @@
             Whisper's language list is longer than Voicely's, and if your recordings are in a language outside Voicely's 30 or so, Aiko is the better choice. Whisper settles on one language for a stretch of audio, though, which is why Aiko's FAQ says mixed-language audio is not handled reliably.
           </p>
           <p>
-            Voicely is built for that case. Its Qwen3-ASR model writes each language as it is spoken while you record, and after you stop, stretches of several minutes in English or another European language are transcribed again by Parakeet Ultra. On the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which scores every model the same way, Parakeet Ultra gets 8.42% of words wrong on English meeting recordings (AMI), against 13.63% for Whisper large-v3, the newest version of the model family Aiko uses (lower is better; checked December 1, 2026).
+            Voicely is built for that case. Its Qwen3-ASR model writes each language as it is spoken while you record, so Chinese and English, for example, can sit in one sentence, and after you stop, stretches of several minutes in English or another European language are transcribed again by Parakeet Ultra. On the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which scores every model the same way, Qwen3-ASR 0.6B gets 2.66% of Chinese characters wrong against 4.78% for Whisper large-v3, and Parakeet Ultra gets 8.42% of words wrong on English meeting recordings (AMI) against 13.63% for Whisper large-v3 (lower is better; checked December 1, 2026). Whisper large-v3 is the newest version of the model family Aiko uses.
           </p>
         </section>
 

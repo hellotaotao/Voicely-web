@@ -39,7 +39,7 @@
           <h2>The short answer</h2>
           <ul>
             <li><strong>Pick Whisper Notes</strong> if you want to choose the speech model yourself, need the larger Qwen3-ASR 1.7B model on a Mac with 16 GB of memory, record on an Apple Watch, export subtitles (SRT or VTT), or use an Intel Mac.</li>
-            <li><strong>Pick Voicely</strong> if you want it free, want text and speaker labels while the meeting is still going in any supported language, want the same notes on iPhone and Mac through iCloud, or record meetings where people switch languages.</li>
+            <li><strong>Pick Voicely</strong> if you want it free, want text and speaker labels while the meeting is still going in any supported language, want the same notes on iPhone and Mac through iCloud, or record meetings that mix Chinese and English or other languages on iPhone.</li>
           </ul>
         </section>
 
@@ -77,7 +77,7 @@
                 </tr>
                 <tr>
                   <td>Text while recording</td>
-                  <td>In Parakeet's 25 languages; other languages are transcribed after you stop</td>
+                  <td>In Parakeet's 25 languages; other languages, including Chinese, are transcribed after you stop</td>
                   <td>In every supported language</td>
                 </tr>
                 <tr>
@@ -113,13 +113,13 @@
         <section class="content-block">
           <h2>Choosing the model vs having it chosen</h2>
           <p>
-            This is the biggest difference in daily use. Whisper Notes is a toolbox: Parakeet is fast and handles English and European languages, Whisper covers about 100 languages, SenseVoice is aimed at East Asian languages, and on a Mac with enough memory Qwen3-ASR 1.7B covers 30. You pick one per recording, and its FAQ says the app does not switch engines on its own.
+            This is the biggest difference in daily use. Whisper Notes is a toolbox: Parakeet is fast and handles English and European languages, Whisper covers about 100 languages, SenseVoice is aimed at Chinese, Cantonese, Japanese and Korean, and on a Mac with enough memory Qwen3-ASR 1.7B covers 30. You pick one per recording, and its FAQ says the app does not switch engines on its own.
           </p>
           <p>
             Voicely has a single language setting. With <strong>All supported languages</strong>, the two built-in models split the work. Qwen3-ASR transcribes everything while you record, including sentences that mix languages. When you stop, Voicely finds stretches of several minutes spoken in English or another European language and has Parakeet Ultra, which is more accurate in those languages, transcribe them again; everything else keeps Qwen3-ASR's text. A recording entirely in English goes to Parakeet Ultra as a whole. With <strong>English &amp; European</strong>, only Parakeet Ultra runs, which is faster and uses less memory. There are no models to download or compare.
           </p>
           <p>
-            Here is how the models in both apps score in English on the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which tests every model on the same recordings and scores them the same way. Word error rate is the share of words that come out wrong, missing or extra; lower is better.
+            Here is how the models in both apps score in Chinese and English on the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which tests every model on the same recordings and scores them the same way. Error rate is the share of characters (Chinese) or words (English) that come out wrong, missing or extra; lower is better.
           </p>
           <div class="table-wrap">
             <table>
@@ -127,7 +127,8 @@
                 <tr>
                   <th>Model</th>
                   <th>Used by</th>
-                  <th>Average word error rate</th>
+                  <th>Chinese</th>
+                  <th>English average</th>
                   <th>Meeting recordings (AMI)</th>
                 </tr>
               </thead>
@@ -135,24 +136,28 @@
                 <tr>
                   <td>Qwen3-ASR 1.7B</td>
                   <td>Whisper Notes (Mac, beta)</td>
+                  <td>2.12%</td>
                   <td>6.15%</td>
                   <td>8.31%</td>
                 </tr>
                 <tr class="is-ours">
                   <td>Parakeet Ultra</td>
                   <td>Voicely (English and European passages)</td>
+                  <td>Not supported</td>
                   <td>6.56%</td>
                   <td>8.42%</td>
                 </tr>
                 <tr class="is-ours">
                   <td>Qwen3-ASR 0.6B</td>
-                  <td>Voicely (all other languages)</td>
+                  <td>Voicely (Chinese and all other languages)</td>
+                  <td>2.66%</td>
                   <td>7.07%</td>
                   <td>9.33%</td>
                 </tr>
                 <tr>
                   <td>Whisper large-v3 turbo</td>
                   <td>Whisper Notes (Mac)</td>
+                  <td>5.50%</td>
                   <td>8.75%</td>
                   <td>13.88%</td>
                 </tr>
@@ -163,7 +168,7 @@
             Leaderboard checked December 1, 2026. Whisper Notes does not say which version of Parakeet it builds in, so its Parakeet is not listed. On iPhone it also offers Whisper Small, a smaller model than the one in the table.
           </p>
           <p>
-            Model choice matters most when a meeting mixes languages. Whisper detects one language for each 30-second stretch of audio. SenseVoice, which Whisper Notes offers on iPhone for East Asian languages, also gives each stretch a single language: when people switch mid-sentence, it often writes the whole stretch as one language and drops the other. We tested this on ASCEND, a public research corpus of conversations that switch languages mid-sentence: on the mixed passages, SenseVoice made about 30% more errors than Qwen3-ASR 0.6B, the model Voicely uses.
+            Model choice matters most when a meeting mixes languages. Whisper detects one language for each 30-second stretch of audio. SenseVoice, which Whisper Notes offers on iPhone for Chinese, also gives each stretch a single language: when people switch between Chinese and English mid-sentence, it often writes the whole stretch as English and drops the Chinese. We tested this on ASCEND, a public research corpus of conversations that switch between Chinese and English mid-sentence: on the mixed passages, SenseVoice made about 30% more errors than Qwen3-ASR 0.6B, the model Voicely uses.
           </p>
           <p>
             Put together: on iPhone, Voicely's Qwen3-ASR handles mixed-language meetings better than the models Whisper Notes offers there. On a Mac with 16 GB of memory, Whisper Notes' Qwen3-ASR 1.7B is the more accurate of the two Qwen models, at about a third of the speed in our tests. Voicely uses the 0.6B model so the same model runs on iPhone, iPad and Mac.

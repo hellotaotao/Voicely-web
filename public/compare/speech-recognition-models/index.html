@@ -53,7 +53,7 @@
                   <td>Qwen3-ASR 0.6B / 1.7B</td>
                   <td>Alibaba's Qwen team</td>
                   <td>0.6 billion / 1.7 billion</td>
-                  <td>30 languages, plus 22 regional dialects</td>
+                  <td>30 languages, plus 22 dialects of Chinese</td>
                   <td>Voicely (0.6B); Whisper Notes for Mac (1.7B, beta)</td>
                 </tr>
                 <tr>
@@ -74,7 +74,7 @@
                   <td>SenseVoice Small</td>
                   <td>Alibaba's FunAudioLLM</td>
                   <td>About 0.23 billion</td>
-                  <td>Four East Asian languages and English</td>
+                  <td>Mandarin, Cantonese, Japanese, Korean and English</td>
                   <td>Whisper Notes</td>
                 </tr>
               </tbody>
@@ -85,13 +85,14 @@
         <section class="content-block">
           <h2>Leaderboard results</h2>
           <p>
-            Figures from the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which tests every model on the same recordings and scores them the same way. Word error rate is the share of words that come out wrong, missing or extra; <strong>lower is better</strong>.
+            Figures from the <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which tests every model on the same recordings and scores them the same way. Error rate is the share of characters (Chinese) or words (other languages) that come out wrong, missing or extra; <strong>lower is better</strong>.
           </p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Model</th>
+                  <th>Chinese</th>
                   <th>English average</th>
                   <th>English meetings (AMI)</th>
                   <th>German</th>
@@ -103,6 +104,7 @@
               <tbody>
                 <tr>
                   <td>Qwen3-ASR 1.7B</td>
+                  <td>2.12%</td>
                   <td>6.15%</td>
                   <td>8.31%</td>
                   <td>3.88%</td>
@@ -112,6 +114,7 @@
                 </tr>
                 <tr class="is-ours">
                   <td>Parakeet Ultra (Voicely)</td>
+                  <td>Not supported</td>
                   <td>6.56%</td>
                   <td>8.42%</td>
                   <td>3.78%</td>
@@ -121,6 +124,7 @@
                 </tr>
                 <tr>
                   <td>Parakeet TDT 0.6B v3</td>
+                  <td>Not supported</td>
                   <td>7.04%</td>
                   <td>9.42%</td>
                   <td>4.12%</td>
@@ -130,6 +134,7 @@
                 </tr>
                 <tr class="is-ours">
                   <td>Qwen3-ASR 0.6B (Voicely)</td>
+                  <td>2.66%</td>
                   <td>7.07%</td>
                   <td>9.33%</td>
                   <td>6.65%</td>
@@ -139,6 +144,7 @@
                 </tr>
                 <tr>
                   <td>Whisper large-v3</td>
+                  <td>4.78%</td>
                   <td>8.24%</td>
                   <td>13.63%</td>
                   <td>4.00%</td>
@@ -148,6 +154,7 @@
                 </tr>
                 <tr>
                   <td>Whisper large-v3 turbo</td>
+                  <td>5.50%</td>
                   <td>8.75%</td>
                   <td>13.88%</td>
                   <td>6.12%</td>
@@ -159,17 +166,18 @@
             </table>
           </div>
           <p>
-            SenseVoice is not on the leaderboard. The leaderboard also scores cloud services such as Microsoft, OpenAI and AssemblyAI; see <a href="/compare/voicely-vs-otter">Voicely vs Otter</a>. Its multilingual table also covers two languages from outside Europe, and on both Qwen3-ASR 0.6B makes far fewer errors than Whisper large-v3.
+            SenseVoice is not on the leaderboard. The leaderboard also scores cloud services such as Microsoft, OpenAI and AssemblyAI; see <a href="/compare/voicely-vs-otter">Voicely vs Otter</a>. Its multilingual table also includes Hindi, where Qwen3-ASR 0.6B is likewise well ahead of Whisper large-v3.
           </p>
         </section>
 
         <section class="content-block">
           <h2>What the numbers say</h2>
           <ul>
+            <li><strong>Chinese: Qwen3-ASR leads clearly.</strong> Qwen3-ASR 0.6B gets 2.66% of characters wrong against 4.78% for Whisper large-v3, about 40% fewer errors; the larger 1.7B model does better still.</li>
             <li><strong>English: Parakeet Ultra and Qwen3-ASR 1.7B lead.</strong> On meeting recordings, Parakeet Ultra gets 8.42% of words wrong against 13.63% for Whisper large-v3.</li>
             <li><strong>European languages: Qwen3-ASR 0.6B is weaker; Parakeet Ultra and Whisper trade places.</strong> Parakeet Ultra is ahead in German and French, the two are level in Spanish, and Whisper large-v3 is clearly ahead in Dutch.</li>
-            <li><strong>Bigger is not always better.</strong> Whisper large-v3 has 1.55 billion parameters yet trails the 0.6-billion Parakeet and Qwen3-ASR models in English. The Whisper versions that fit on a phone are usually smaller still.</li>
-            <li><strong>The leaderboard does not test mixed-language speech.</strong> We tested it on ASCEND, a public research corpus of conversations that switch languages mid-sentence: on the mixed passages SenseVoice made about 30% more errors than Qwen3-ASR 0.6B, because it gives each stretch of audio one language and often drops the other. Whisper also settles on one language for each 30-second stretch.</li>
+            <li><strong>Bigger is not always better.</strong> Whisper large-v3 has 1.55 billion parameters yet trails the 0.6-billion Qwen3-ASR in Chinese and the 0.6-billion Parakeet in English. The Whisper versions that fit on a phone are usually smaller still.</li>
+            <li><strong>The leaderboard does not test mixed-language speech.</strong> We tested it on ASCEND, a public research corpus of conversations that switch between Chinese and English mid-sentence: on the mixed passages SenseVoice made about 30% more errors than Qwen3-ASR 0.6B, because it gives each stretch of audio one language and often writes it all as English, dropping the Chinese. Whisper also settles on one language for each 30-second stretch.</li>
           </ul>
         </section>
 
@@ -184,7 +192,7 @@
           <h2>What it means for choosing an app</h2>
           <ul>
             <li><strong>Voicely</strong> ships both of its models and splits the work: while you record, Qwen3-ASR transcribes everything, including mixed-language speech; when you stop, stretches of several minutes in English or another European language are transcribed again by Parakeet Ultra.</li>
-            <li><strong>Whisper Notes</strong> lets you choose: Qwen3-ASR 1.7B on Mac is the most accurate here but needs the most memory; on iPhone, languages outside Europe use SenseVoice or Whisper.</li>
+            <li><strong>Whisper Notes</strong> lets you choose: Qwen3-ASR 1.7B on Mac is the most accurate here but needs the most memory; on iPhone, Chinese and other languages outside Europe use SenseVoice or Whisper.</li>
             <li><strong>Aiko</strong> uses Whisper only. It covers the most languages, but its FAQ says mixed-language audio is not handled reliably.</li>
             <li><strong>MacWhisper</strong> offers Whisper, Parakeet and others, records audio from apps such as Zoom, and runs on Mac only.</li>
           </ul>
@@ -193,7 +201,7 @@
         <section class="content-block">
           <h2>Related</h2>
           <ul>
-            <li><a href="/guides/mixed-language-meeting-transcription">How to transcribe meetings in more than one language</a></li>
+            <li><a href="/guides/mixed-language-meeting-transcription">How to transcribe meetings that mix languages</a></li>
             <li><a href="/compare/voicely-vs-whisper-notes">Voicely vs Whisper Notes</a></li>
             <li><a href="/compare/transcription-apps">All transcription apps for iPhone and Mac compared</a></li>
           </ul>

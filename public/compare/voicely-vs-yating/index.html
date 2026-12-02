@@ -31,7 +31,7 @@
         <p class="eyebrow">Comparison</p>
         <h1>Voicely vs Yating</h1>
         <p class="lede">
-          Yating (雅婷逐字稿) is a transcription app made by AI Labs in Taiwan, where it is widely used; it uploads recordings to its servers to transcribe them. Voicely, which we make, transcribes on iPhone, iPad and Mac, and the recording never leaves the device. Both label speakers and handle speech that mixes languages. They differ in where the audio goes, which devices they run on, and regional languages such as Taiwanese Hokkien.
+          Yating (雅婷逐字稿) is a transcription app made by AI Labs in Taiwan, where it is widely used; it uploads recordings to its servers to transcribe them. Voicely, which we make, transcribes on iPhone, iPad and Mac, and the recording never leaves the device. Both label speakers and handle meetings that mix Chinese and English. They differ in where the audio goes, which devices they run on, and regional languages such as Taiwanese Hokkien.
         </p>
         <p class="meta">Yating details from its Taiwan App Store listing, checked December 1, 2026. Voicely details are for version 1.2.0.</p>
 
@@ -72,8 +72,8 @@
                 </tr>
                 <tr>
                   <td>Languages</td>
-                  <td>The listing names Taiwanese Mandarin, Taiwanese Hokkien, Cantonese, Japanese, and mixed speech with English</td>
-                  <td>About 30 languages, including meetings where people switch mid-sentence; a dedicated model for English and other European languages</td>
+                  <td>The listing names Taiwanese Mandarin, Taiwanese Hokkien, Cantonese, Japanese, and Mandarin mixed with English</td>
+                  <td>About 30 languages, including Chinese and English mixed in one sentence; a dedicated model for English and other European languages</td>
                 </tr>
                 <tr>
                   <td>Speaker labels</td>
@@ -113,14 +113,14 @@
         <section class="content-block">
           <h2>Regional languages</h2>
           <p>
-            This is Yating's clearest strength: its listing names Taiwanese Hokkien and Cantonese outright. Voicely's Qwen3-ASR model lists 22 regional dialects in its <a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B">official model card</a>, including Cantonese and Min Nan (the family Taiwanese Hokkien belongs to), but we have not tested Taiwanese Hokkien recordings ourselves. If a meeting is mostly in Hokkien, record a sample with both apps and compare.
+            This is Yating's clearest strength: its listing names Taiwanese Hokkien and Cantonese outright. Voicely's Qwen3-ASR model lists 22 dialects of Chinese in its <a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B">official model card</a>, including Cantonese and Min Nan (the family Taiwanese Hokkien belongs to), but we have not tested Taiwanese Hokkien recordings ourselves. If a meeting is mostly in Hokkien, record a sample with both apps and compare.
           </p>
         </section>
 
         <section class="content-block">
           <h2>Accuracy</h2>
           <p>
-            Yating has not published error rates on a public benchmark, so there is no fair number to compare. The models Voicely uses are on the public <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which scores every model the same way; there they make fewer errors than Whisper and sit in the same range as paid cloud services. <a href="/compare/speech-recognition-models">On-device speech recognition models compared</a> has the full numbers. In any app, distance from the speakers and people talking over each other cause more errors than anything else.
+            Yating has not published error rates on a public benchmark, so there is no fair number to compare. The models Voicely uses are on the public <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which scores every model the same way; in Chinese, Qwen3-ASR 0.6B gets 2.66% of characters wrong, against 4.78% for Whisper large-v3, 3.04% for OpenAI and 3.09% for AssemblyAI (lower is better; checked December 1, 2026). <a href="/compare/speech-recognition-models">On-device speech recognition models compared</a> has the full numbers. In any app, distance from the speakers and people talking over each other cause more errors than anything else.
           </p>
         </section>
 
@@ -128,7 +128,7 @@
           <h2>Related</h2>
           <ul>
             <li><a href="/compare/voicely-vs-iphone-voice-memos">Is the iPhone Voice Memos transcript enough?</a></li>
-            <li><a href="/guides/mixed-language-meeting-transcription">How to transcribe meetings in more than one language</a></li>
+            <li><a href="/guides/mixed-language-meeting-transcription">How to transcribe meetings that mix languages</a></li>
             <li><a href="/guides/iphone-offline-meeting-transcription">How to transcribe a meeting offline on iPhone</a></li>
           </ul>
         </section>

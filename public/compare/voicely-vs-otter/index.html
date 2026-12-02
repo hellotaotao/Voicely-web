@@ -39,7 +39,7 @@
           <h2>The short answer</h2>
           <ul>
             <li><strong>Otter</strong> fits online meetings where you want a bot to join and record without you, transcripts your colleagues can open in a browser, and speakers identified by name across meetings.</li>
-            <li><strong>Voicely</strong> fits meetings in a room, lectures and interviews, recordings you would rather not upload, meetings that mix languages, and people who do not want a subscription or a monthly minute count.</li>
+            <li><strong>Voicely</strong> fits meetings in a room, lectures and interviews, recordings you would rather not upload, meetings that mix Chinese and English or other languages, and people who do not want a subscription or a monthly minute count.</li>
           </ul>
         </section>
 
@@ -83,7 +83,7 @@
                 <tr>
                   <td>Languages</td>
                   <td>English, Spanish, French, German, Japanese and Chinese, per its pricing page</td>
-                  <td>About 30, including meetings that switch languages mid-sentence</td>
+                  <td>About 30, including Chinese and English mixed in one sentence</td>
                 </tr>
                 <tr>
                   <td>Speaker labels</td>
@@ -131,7 +131,7 @@
         <section class="content-block">
           <h2>Accuracy</h2>
           <p>
-            Otter does not publish error rates for its own speech recognition, so there is no fair number to set against Voicely's. What can be compared is the speech models. The <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a> tests open models and paid cloud services on the same English recordings and scores them the same way. Word error rate is the share of words that come out wrong, missing or extra; lower is better.
+            Otter does not publish error rates for its own speech recognition, so there is no fair number to set against Voicely's. What can be compared is the speech models. The <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a> tests open models and paid cloud services on the same recordings and scores them the same way. Error rate is the share of characters (Chinese) or words (English) that come out wrong, missing or extra; lower is better.
           </p>
           <div class="table-wrap">
             <table>
@@ -139,7 +139,8 @@
                 <tr>
                   <th>Model or service</th>
                   <th>Runs</th>
-                  <th>Average word error rate</th>
+                  <th>Chinese</th>
+                  <th>English average</th>
                   <th>Meeting recordings (AMI)</th>
                 </tr>
               </thead>
@@ -147,42 +148,49 @@
                 <tr>
                   <td>Microsoft Azure Speech</td>
                   <td>Cloud</td>
+                  <td>1.89%</td>
                   <td>5.50%</td>
                   <td>6.70%</td>
                 </tr>
                 <tr>
                   <td>ElevenLabs Scribe v2</td>
                   <td>Cloud</td>
+                  <td>Not listed</td>
                   <td>5.93%</td>
                   <td>8.20%</td>
                 </tr>
                 <tr>
                   <td>AssemblyAI Universal-3.5 Pro</td>
                   <td>Cloud</td>
+                  <td>3.09%</td>
                   <td>6.21%</td>
                   <td>10.63%</td>
                 </tr>
                 <tr>
                   <td>OpenAI gpt-transcribe</td>
                   <td>Cloud</td>
+                  <td>3.04%</td>
                   <td>6.80%</td>
                   <td>8.95%</td>
                 </tr>
                 <tr class="is-ours">
                   <td>Parakeet Ultra (Voicely, English)</td>
                   <td>On device</td>
+                  <td>Not supported</td>
                   <td>6.56%</td>
                   <td>8.42%</td>
                 </tr>
                 <tr class="is-ours">
-                  <td>Qwen3-ASR 0.6B (Voicely, other languages)</td>
+                  <td>Qwen3-ASR 0.6B (Voicely, Chinese and other languages)</td>
                   <td>On device</td>
+                  <td>2.66%</td>
                   <td>7.07%</td>
                   <td>9.33%</td>
                 </tr>
                 <tr>
                   <td>Whisper large-v3</td>
                   <td>On device or cloud</td>
+                  <td>4.78%</td>
                   <td>8.24%</td>
                   <td>13.63%</td>
                 </tr>
@@ -190,7 +198,7 @@
             </table>
           </div>
           <p>
-            Leaderboard checked December 1, 2026. Voicely uses both of its models in one recording: Qwen3-ASR transcribes while you record, including speech that mixes languages, and after you stop, long English stretches are transcribed again by Parakeet Ultra. The English model in Voicely makes about 20% fewer errors than Whisper large-v3 on average and nearly 40% fewer on meeting recordings, and it is in the same range as the paid cloud services listed here. In any app, accuracy still depends on the recording: distance from the speakers, room echo and people talking over each other matter more than the choice between good models.
+            Leaderboard checked December 1, 2026. Voicely uses both of its models in one recording: Qwen3-ASR transcribes while you record, including speech that mixes languages, and after you stop, long English stretches are transcribed again by Parakeet Ultra. In Chinese, Qwen3-ASR makes about 40% fewer errors than Whisper large-v3 and sits alongside OpenAI and AssemblyAI. The English model in Voicely makes about 20% fewer errors than Whisper large-v3 on average and nearly 40% fewer on meeting recordings, and it is in the same range as the paid cloud services listed here. In any app, accuracy still depends on the recording: distance from the speakers, room echo and people talking over each other matter more than the choice between good models.
           </p>
         </section>
 

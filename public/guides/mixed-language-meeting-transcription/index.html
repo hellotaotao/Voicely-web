@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>How to Transcribe Meetings in More Than One Language | Voicely</title>
+    <title>How to Transcribe Meetings That Mix Languages (Chinese and English, Spanish and English…) | Voicely</title>
     <meta
       name="description"
-      content="Why meetings that switch languages come out with missing words or a whole stretch in the wrong language, how different speech models handle it, and which iPhone and Mac apps cope best."
+      content="Why meetings that switch between Chinese and English, Spanish and English, Hindi and English and other pairs come out with missing words, how speech models handle each pair, public accuracy numbers, and which iPhone and Mac apps cope best."
     />
     <link rel="canonical" href="https://voicely.taotao.au/guides/mixed-language-meeting-transcription" />
     <link rel="stylesheet" href="/legal.css" />
@@ -29,9 +29,9 @@
 
       <article class="document article">
         <p class="eyebrow">Guide</p>
-        <h1>How to transcribe meetings in more than one language</h1>
+        <h1>How to transcribe meetings that mix languages</h1>
         <p class="lede">
-          Plenty of meetings switch languages: a team that works in English with a client in another language, or colleagues who move between two languages in the same sentence. Many transcription tools handle this badly. They drop the words of one language, write them as sound-alike words of the other, or write a whole stretch in a single language. The difference lies in how the speech model decides which language it is hearing. This guide explains why, shows public accuracy numbers, and lists the apps that cope. One of them, Voicely, is made by us.
+          "這個 feature 下個 sprint 再 review." Plenty of meetings switch languages, sometimes mid-sentence: Chinese and English in Taipei, Singapore or Hong Kong, Spanish and English in the U.S., Hindi and English in India, Malay or Tagalog and English across Southeast Asia, French or German and English in European teams. Many transcription tools handle this badly. They drop the words of one language, write them as sound-alike words of the other, or write a whole stretch in a single language. The difference lies in how the speech model decides which language it is hearing. This guide explains why, shows public accuracy numbers, and lists the apps that cope. One of them, Voicely, is made by us.
         </p>
         <p class="meta">Leaderboard figures and app details checked December 1, 2026.</p>
 
@@ -42,23 +42,128 @@
           </p>
           <ul>
             <li><strong>Whisper</strong> decides the language for each stretch of about 30 seconds. When it settles on one language, words in the other come out as sound-alikes or go missing. Aiko, which uses Whisper, says in its FAQ that mixed-language audio is handled "not reliably".</li>
-            <li><strong>Small, fast models</strong> such as SenseVoice, which Whisper Notes offers on iPhone for East Asian languages, also give each stretch one language. When people switch mid-sentence, they often write the whole stretch in one language and drop the other. We tested this on ASCEND, a public research corpus of conversations that switch languages mid-sentence: on the mixed passages, SenseVoice made about 30% more errors than Qwen3-ASR 0.6B.</li>
+            <li><strong>Small, fast models</strong> such as SenseVoice, which Whisper Notes offers on iPhone for Chinese, Cantonese, Japanese and Korean, also give each stretch one language. When people switch mid-sentence, they often write the whole stretch as English and drop the Chinese. We tested this on ASCEND, a public research corpus of conversations that switch between Chinese and English mid-sentence: on the mixed passages, SenseVoice made about 30% more errors than Qwen3-ASR 0.6B.</li>
             <li><strong>Qwen3-ASR</strong>, the model Voicely uses, is built on a large language model and writes each language as it is spoken, so two languages can sit in one sentence.</li>
           </ul>
         </section>
 
         <section class="content-block">
-          <h2>How Voicely splits the work between two models</h2>
+          <h2>Which model handles which pair</h2>
           <p>
-            Qwen3-ASR covers about 30 languages and handles switching well. Parakeet Ultra is more accurate in English and 24 other European languages but knows nothing else. Voicely ships both inside the app, and with <strong>All supported languages</strong> selected it splits the work like this:
+            Voicely ships two speech models. Qwen3-ASR covers 30 languages and 22 regional dialects of Chinese. Parakeet Ultra covers English and 24 other European languages, and is the more accurate of the two in them, but knows nothing else. Here is where each common pair ends up when you choose <strong>All supported languages</strong>:
           </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Languages in the meeting</th>
+                  <th>Transcribed by</th>
+                  <th>What we have tested</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Chinese (Mandarin) and English</td>
+                  <td>Qwen3-ASR, which writes both in the same sentence; long English-only stretches go to Parakeet Ultra</td>
+                  <td>Measured on ASCEND, a public corpus of mixed conversations</td>
+                </tr>
+                <tr>
+                  <td>Cantonese and English</td>
+                  <td>Qwen3-ASR</td>
+                  <td>Cantonese is on Qwen3-ASR's list; not measured by us</td>
+                </tr>
+                <tr>
+                  <td>Japanese or Korean and English</td>
+                  <td>Qwen3-ASR</td>
+                  <td>On the model's list; not measured by us</td>
+                </tr>
+                <tr>
+                  <td>Hindi, Malay, Indonesian, Filipino (Tagalog), Thai or Vietnamese and English</td>
+                  <td>Qwen3-ASR</td>
+                  <td>On the model's list; not measured by us</td>
+                </tr>
+                <tr>
+                  <td>Spanish, French, German, Italian, Portuguese, Dutch and other European languages with English</td>
+                  <td>Qwen3-ASR while you record; when you stop, stretches of several minutes in these languages go to Parakeet Ultra</td>
+                  <td>Parakeet Ultra's accuracy in these languages is on the public leaderboard; mixing not measured by us</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Only the Chinese and English pair has been tested by us. For the others, the table shows which model does the work, not how well; record a few minutes of a real meeting and check before you rely on it.
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>How Voicely splits the work between the two models</h2>
           <ol>
             <li><strong>While you record, Qwen3-ASR transcribes everything,</strong> including sentences that mix languages, so you can read along during the meeting.</li>
-            <li><strong>When you stop, long English stretches go to Parakeet Ultra.</strong> Voicely finds stretches of several minutes in English or another European language and has Parakeet Ultra transcribe them again, replacing Qwen3-ASR's text there. Everything else keeps Qwen3-ASR's text.</li>
+            <li><strong>When you stop, long stretches in English or another European language go to Parakeet Ultra.</strong> Voicely finds stretches of several minutes spoken in those languages and has Parakeet Ultra transcribe them again, replacing Qwen3-ASR's text there. Mixed sentences and every other language keep Qwen3-ASR's text.</li>
             <li><strong>A recording entirely in English</strong> goes to Parakeet Ultra as a whole.</li>
           </ol>
           <p>
-            So the mixed passages get the model that handles mixing, and long English passages get the model that is best at English. On the public <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which scores every model the same way, Parakeet Ultra gets 8.42% of words wrong on English meeting recordings (AMI), against 9.33% for Qwen3-ASR 0.6B and 13.63% for Whisper large-v3 (lower is better).
+            So mixed passages get the model that handles mixing, and long English or European passages get the model that is best at those languages. If a meeting is only in English or other European languages, choose <strong>English &amp; European</strong> instead: only Parakeet Ultra runs, which is faster and uses less memory.
+          </p>
+        </section>
+
+        <section class="content-block">
+          <h2>How accurate are the models?</h2>
+          <p>
+            Figures from the public <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Hugging Face Open ASR Leaderboard</a>, which tests open models and paid cloud services on the same recordings and scores them the same way. Error rate is the share of characters (Chinese) or words (English) that come out wrong, missing or extra; lower is better.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model or service</th>
+                  <th>Runs</th>
+                  <th>Chinese</th>
+                  <th>English meetings (AMI)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Microsoft Azure Speech</td>
+                  <td>Cloud</td>
+                  <td>1.89%</td>
+                  <td>6.70%</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Qwen3-ASR 0.6B (Voicely)</td>
+                  <td>On device</td>
+                  <td>2.66%</td>
+                  <td>9.33%</td>
+                </tr>
+                <tr class="is-ours">
+                  <td>Parakeet Ultra (Voicely, English)</td>
+                  <td>On device</td>
+                  <td>—</td>
+                  <td>8.42%</td>
+                </tr>
+                <tr>
+                  <td>OpenAI gpt-transcribe</td>
+                  <td>Cloud</td>
+                  <td>3.04%</td>
+                  <td>8.95%</td>
+                </tr>
+                <tr>
+                  <td>AssemblyAI Universal-3.5 Pro</td>
+                  <td>Cloud</td>
+                  <td>3.09%</td>
+                  <td>10.63%</td>
+                </tr>
+                <tr>
+                  <td>Whisper large-v3</td>
+                  <td>On device or cloud</td>
+                  <td>4.78%</td>
+                  <td>13.63%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            In Chinese, Qwen3-ASR 0.6B makes about 40% fewer errors than Whisper large-v3 and is in the same range as the paid cloud services. The leaderboard's multilingual table also includes Hindi, where Qwen3-ASR 0.6B is likewise well ahead of Whisper large-v3. For European languages the numbers are in <a href="/compare/speech-recognition-models">On-device speech recognition models compared</a>.
           </p>
         </section>
 
@@ -79,7 +184,7 @@
                   <td>Voicely (ours)</td>
                   <td>On iPhone, iPad and Mac</td>
                   <td>Qwen3-ASR 0.6B on every device; long English and European stretches go to Parakeet Ultra</td>
-                  <td>Free; text and speaker labels while recording</td>
+                  <td>Free; text and speaker labels while recording; Chinese shown in Simplified or Traditional characters</td>
                 </tr>
                 <tr>
                   <td>Whisper Notes</td>
@@ -93,20 +198,27 @@
                   <td>Whisper</td>
                   <td>Its FAQ calls mixed-language audio "not reliably" handled</td>
                 </tr>
+                <tr>
+                  <td>Yating</td>
+                  <td>Cloud (recording uploaded)</td>
+                  <td>Not published</td>
+                  <td>Its listing names mixed Mandarin and English, and Taiwanese Hokkien; iPhone only</td>
+                </tr>
               </tbody>
             </table>
           </div>
           <p>
-            Put together: on iPhone, Voicely's Qwen3-ASR handles mixed-language meetings better than the models Whisper Notes offers there. On a Mac with 16 GB of memory, Whisper Notes' Qwen3-ASR 1.7B is more accurate than the 0.6B model Voicely uses, at about a third of the speed in our tests.
+            Put together: on iPhone, Voicely's Qwen3-ASR handles mixed-language meetings better than the models Whisper Notes offers there. On a Mac with 16 GB of memory, Whisper Notes' Qwen3-ASR 1.7B is more accurate than the 0.6B model Voicely uses, at about a third of the speed in our tests. Voicely uses 0.6B so the same model runs on iPhone, iPad and Mac.
           </p>
         </section>
 
         <section class="content-block">
           <h2>Tips for recording</h2>
           <ul>
-            <li><strong>In Voicely, choose All supported languages</strong> for any meeting where a language outside Europe comes up. English &amp; European is faster, but it only knows those 25 languages.</li>
+            <li><strong>In Voicely, choose All supported languages</strong> for any meeting where a language from outside Europe comes up. English &amp; European is faster, but it only knows those 25 languages.</li>
+            <li><strong>Qwen3-ASR writes Chinese in Simplified characters.</strong> To read it in Traditional characters, pick Traditional (Taiwan) or Traditional (Hong Kong) under Chinese Characters in Voicely's settings; shown, copied and shared text all follow it.</li>
             <li><strong>Names and product terms are where every model slips.</strong> Fixing them afterwards with search is faster than proofreading every line.</li>
-            <li><strong>Short interjections are the hardest.</strong> A one-second "yes" or "right" is the most likely to be missed or misheard, in any language and by any model.</li>
+            <li><strong>Short interjections are the hardest.</strong> A one-second "yes" or "對" is the most likely to be missed or misheard, by any model.</li>
             <li><strong>Keep the phone close to the speakers.</strong> That lowers errors more than any choice of model.</li>
           </ul>
         </section>
@@ -114,9 +226,9 @@
         <section class="content-block">
           <h2>Related</h2>
           <ul>
-            <li><a href="/guides/iphone-offline-meeting-transcription">How to transcribe a meeting offline on iPhone</a></li>
+            <li><a href="/compare/speech-recognition-models">On-device speech recognition models compared</a></li>
             <li><a href="/compare/voicely-vs-whisper-notes">Voicely vs Whisper Notes</a></li>
-            <li><a href="/compare/voicely-vs-iphone-voice-memos">Is the iPhone Voice Memos transcript enough?</a></li>
+            <li><a href="/guides/iphone-offline-meeting-transcription">How to transcribe a meeting offline on iPhone</a></li>
           </ul>
         </section>
 

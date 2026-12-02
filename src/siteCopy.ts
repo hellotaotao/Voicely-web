@@ -23,7 +23,7 @@ export const footerPages: { path: string; title: Record<Locale, string> }[] = [
   { path: '/guides/transcribe-meetings-on-mac-locally', title: { en: 'Transcribe meetings on a Mac', 'zh-Hans': '在 Mac 上本地转写会议', 'zh-Hant': '在 Mac 上本機轉寫會議' } },
   { path: '/guides/iphone-offline-meeting-transcription', title: { en: 'Transcribe meetings offline on iPhone', 'zh-Hans': 'iPhone 离线转写会议录音', 'zh-Hant': 'iPhone 離線轉逐字稿' } },
   { path: '/guides/speaker-labels-in-transcripts', title: { en: 'Speaker labels', 'zh-Hans': '区分说话人', 'zh-Hant': '區分說話者' } },
-  { path: '/guides/mixed-language-meeting-transcription', title: { en: 'Meetings in more than one language', 'zh-Hans': '中英夹杂的会议', 'zh-Hant': '中英夾雜的會議' } },
+  { path: '/guides/mixed-language-meeting-transcription', title: { en: 'Meetings that mix languages', 'zh-Hans': '中英夹杂的会议', 'zh-Hant': '中英夾雜的會議' } },
 ]
 
 type SiteCopy = {
