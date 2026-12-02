@@ -22,6 +22,9 @@ export const footerPages: { path: string; title: Record<Locale, string> }[] = [
   { path: '/compare/speech-recognition-models', title: { en: 'Speech models compared', 'zh-Hans': '语音识别模型对比', 'zh-Hant': '語音辨識模型比較' } },
   { path: '/guides/transcribe-meetings-on-mac-locally', title: { en: 'Transcribe meetings on a Mac', 'zh-Hans': '在 Mac 上本地转写会议', 'zh-Hant': '在 Mac 上本機轉寫會議' } },
   { path: '/guides/iphone-offline-meeting-transcription', title: { en: 'Transcribe meetings offline on iPhone', 'zh-Hans': 'iPhone 离线转写会议录音', 'zh-Hant': 'iPhone 離線轉逐字稿' } },
+  { path: '/guides/lecture-recording-transcription', title: { en: 'Lecture recordings to text', 'zh-Hans': '上课录音转文字', 'zh-Hant': '上課錄音轉文字' } },
+  { path: '/guides/interview-transcription', title: { en: 'Transcribe an interview', 'zh-Hans': '访谈录音转文字稿', 'zh-Hant': '訪談錄音轉逐字稿' } },
+  { path: '/guides/transcribe-audio-files', title: { en: 'Transcribe audio files', 'zh-Hans': '录音文件转文字', 'zh-Hant': '錄音檔轉文字' } },
   { path: '/guides/speaker-labels-in-transcripts', title: { en: 'Speaker labels', 'zh-Hans': '区分说话人', 'zh-Hant': '區分說話者' } },
   { path: '/guides/mixed-language-meeting-transcription', title: { en: 'Meetings that mix languages', 'zh-Hans': '中英夹杂的会议', 'zh-Hant': '中英夾雜的會議' } },
 ]
