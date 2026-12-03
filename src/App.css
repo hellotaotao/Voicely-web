@@ -16,7 +16,7 @@
   gap: 24px;
   width: min(1160px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 18px 0;
+  padding: 18px 20px;
   background: rgba(248, 245, 239, 0.94);
   border-bottom: 1px solid rgba(18, 18, 18, 0.08);
 }
@@ -425,6 +425,10 @@
 }
 
 @media (max-width: 560px) {
+  .nav-bar {
+    padding: 14px 12px;
+  }
+
   .nav-cta {
     display: none;
   }
