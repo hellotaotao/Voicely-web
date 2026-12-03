@@ -1,7 +1,7 @@
 // Links the language versions of every page in dist/ to each other. A page lives at
 // <path>/index.html in English, zh-hans/<path>/index.html in Simplified Chinese and
 // zh-hant/<path>/index.html in Traditional Chinese. For each page this adds hreflang links
-// to the <head>, adds a language switch to the navigation bar unless the page has one, and
+// and the site icons to the <head>, adds a language switch to the navigation bar unless the page has one, and
 // writes dist/sitemap.xml with every version. Fails when a page is missing a language.
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -30,6 +30,13 @@ async function indexFiles(dir, rel = '') {
 function languageOf(rel) {
   return languages.find((language) => language.prefix && rel.startsWith(language.prefix)) ?? languages[0]
 }
+
+const iconLinks = [
+  '<link rel="icon" href="/favicon.ico" sizes="48x48" />',
+  '<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />',
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
+  '<link rel="manifest" href="/site.webmanifest" />',
+]
 
 const urlFor = (language, base) => `${origin}/${language.prefix}${base}`.replace(/\/$/, base === '' ? '/' : '')
 
@@ -63,7 +70,8 @@ for (const [base, versions] of [...pages].sort(([a], [b]) => a.localeCompare(b))
     const file = `${dist}${rel}index.html`
     let html = await readFile(file, 'utf8')
     html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, '')
-    html = html.replace('</head>', `    ${alternates.join('\n    ')}\n  </head>`)
+    html = html.replace(/\s*<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g, '')
+    html = html.replace('</head>', `    ${[...iconLinks, ...alternates].join('\n    ')}\n  </head>`)
     if (!html.includes('class="lang-switch"')) {
       const links = languages.map((other) =>
         other === language

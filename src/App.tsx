@@ -41,7 +41,7 @@ function App({ locale = 'en' }: { locale?: Locale }) {
     <main className="page-shell">
       <nav className="nav-bar" aria-label="Primary navigation">
         <a className="brand" href="#top" aria-label="Voicely">
-          <span className="brand-mark">◖</span>
+          <img className="brand-mark" src="/brand-icon.png" alt="" width={30} height={30} />
           Voicely
         </a>
         <div className="nav-links">

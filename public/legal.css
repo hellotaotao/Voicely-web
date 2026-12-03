@@ -61,13 +61,10 @@ a:focus-visible {
 }
 
 .brand-mark {
-  display: grid;
+  display: block;
   width: 30px;
   height: 30px;
-  place-items: center;
-  color: #ffffff;
-  background: #111111;
-  border-radius: 50%;
+  border-radius: 7px;
 }
 
 .nav-links {
