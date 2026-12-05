@@ -43,6 +43,43 @@ const appStoreBanner = '<meta name="apple-itunes-app" content="app-id=6746871154
 const promotesApp = (base) =>
   base === '' || base.startsWith('guides/') || base.startsWith('compare/')
 
+const shareImage = `${origin}/voicely-share.jpg`
+const escapeAttribute = (value) => value
+  .replace(/&(?!#(?:x[\da-f]+|\d+);|[a-z][a-z\d]+;)/gi, '&amp;')
+  .replaceAll('"', '&quot;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+
+function shareTags(html, rel) {
+  // Use each rendered page's own translated search snippet and canonical URL.
+  const head = html.slice(0, html.indexOf('</head>'))
+  const title = head.match(/<title>([^<]+)<\/title>/)?.[1]
+  const description = head.match(/<meta\s+name="description"\s+content="([^"]+)"/)?.[1]
+  const canonical = head.match(/<link\s+rel="canonical"\s+href="([^"]+)"/)?.[1]
+  if (!title || !description || !canonical) throw new Error(`${rel}index.html lacks sharing metadata`)
+
+  const properties = {
+    'og:type': 'website',
+    'og:site_name': 'Voicely',
+    'og:title': title,
+    'og:description': description,
+    'og:url': canonical,
+    'og:image': shareImage,
+    'og:image:width': '1200',
+    'og:image:height': '630',
+    'og:image:alt': 'Voicely app icon and a card introducing on-device transcription',
+  }
+
+  return [
+    '<!-- voicely:share:start -->',
+    ...Object.entries(properties).map(
+      ([key, value]) => `<meta property="${key}" content="${escapeAttribute(value)}" />`,
+    ),
+    '<meta name="twitter:card" content="summary_large_image" />',
+    '<!-- voicely:share:end -->',
+  ]
+}
+
 const urlFor = (language, base) => `${origin}/${language.prefix}${base}`.replace(/\/$/, base === '' ? '/' : '')
 
 const pages = new Map()
@@ -80,7 +117,10 @@ for (const [base, versions] of [...pages].sort(([a], [b]) => a.localeCompare(b))
       html = html.replace(/\s*<meta name="apple-itunes-app"[^>]*>/g, '')
     }
     const headExtras = [...iconLinks, ...alternates]
-    if (promotesApp(base)) headExtras.push(appStoreBanner)
+    if (promotesApp(base)) {
+      html = html.replace(/\s*<!-- voicely:share:start -->[\s\S]*?<!-- voicely:share:end -->/g, '')
+      headExtras.push(appStoreBanner, ...shareTags(html, rel))
+    }
     html = html.replace('</head>', `    ${headExtras.join('\n    ')}\n  </head>`)
     if (!html.includes('class="lang-switch"')) {
       const links = languages.map((other) =>
