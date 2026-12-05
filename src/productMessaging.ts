@@ -17,7 +17,7 @@ export const voicelyMessaging = {
     eyebrow: 'Meeting transcription for iPhone, iPad and Mac',
     headline: 'Meeting transcripts, made on your device.',
     subheadline:
-      'Voicely transcribes while you record and finishes moments after you stop. The speech models come with the app, so your audio is never uploaded to be transcribed.',
+      'Voicely transcribes while you record and finishes moments after you stop. The speech models run on your device, so your audio is never uploaded to be transcribed.',
   },
   facts: ['Free', 'No account', 'Transcribes offline', 'Many languages, even mixed'],
   features: [
@@ -90,7 +90,7 @@ export const voicelyMessaging = {
     'Parakeet Ultra, built on NVIDIA Parakeet TDT 0.6B v3, for passages in English and 24 other European languages',
     'Nemotron 3 speaker detection, which labels who is speaking while you record',
     'Voice activity detection that skips silence and cuts audio at pauses',
-    'All three models ship inside the app: nothing to download after install',
+    'On Mac all three models come inside the app. On iPhone and iPad with iOS / iPadOS 26 or later, Parakeet Ultra (about 560 MB) downloads over Wi-Fi while the app installs; until it arrives, and on iOS 18, Qwen3-ASR transcribes everything',
   ],
   requirements: [
     'iPhone or iPad with iOS / iPadOS 18 or later',

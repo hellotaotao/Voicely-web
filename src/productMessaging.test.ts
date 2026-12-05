@@ -18,12 +18,12 @@ describe('voicelyMessaging', () => {
     expect(voicelyMessaging.appStoreUrl).toBe('https://apps.apple.com/app/id6746871154')
   })
 
-  it('no longer mentions the retired Whisper engine or model downloads', () => {
+  it('no longer mentions the retired Whisper engine, and says how the English model reaches iPhone', () => {
     const allText = messagingText()
 
     expect(allText).not.toContain('whisper')
     expect(allText).not.toContain('download a model')
-    expect(allText).toContain('nothing to download after install')
+    expect(allText).toContain('downloads over wi-fi while the app installs')
   })
 
   it('states the privacy facts and the limits', () => {

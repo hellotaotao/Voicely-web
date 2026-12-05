@@ -73,7 +73,7 @@
                 <tr>
                   <td>語音模型</td>
                   <td>內建 Parakeet，預設使用。可在 App 內下載：Whisper Large V3 Turbo 和 Small、SenseVoice、千問 1.7B（Mac、測試版、建議 16 GB 記憶體）、iOS/macOS 26 上的 Apple Speech。由你選擇，App 不會自動切換</td>
-                  <td>千問 Qwen3-ASR 0.6B 處理約 30 種語言，Parakeet Ultra 處理英文和其他 24 種歐洲語言，兩個都內建（合計約 1.7 GB）。Voicely 自動把每段交給合適的模型</td>
+                  <td>千問 Qwen3-ASR 0.6B 處理約 30 種語言，Parakeet Ultra 處理英文和其他 24 種歐洲語言，合計約 1.7 GB（iPhone 和 iPad 上的 Parakeet Ultra 在安裝 App 時透過 Wi-Fi 自動下載）。Voicely 自動把每段交給合適的模型</td>
                 </tr>
                 <tr>
                   <td>錄音時出現文字</td>
@@ -116,7 +116,7 @@
             這是日常使用上最大的差別。Whisper Notes 像一個工具箱：Parakeet 速度快，處理英文和歐洲語言；Whisper 涵蓋約 100 種語言；SenseVoice 針對中日韓等東亞語言；記憶體夠的 Mac 上，千問 1.7B 涵蓋 30 種語言。每段錄音由你選一個，它的常見問題寫明 App 不會自己切換。
           </p>
           <p>
-            Voicely 只有一個語言設定。選<strong>「中文和其他語言」</strong>時，兩個內建模型分工：錄音時千問轉全部內容，包括同一句裡的中英夾雜；按下停止後，Voicely 找出連續講英文（或其他歐洲語言）好幾分鐘的段落，交給英文更準的 Parakeet Ultra 重轉，其他部分保留千問的文字。整段都是英文的錄音，全部交給 Parakeet Ultra。選<strong>「英文和歐洲語言」</strong>時只用 Parakeet Ultra，速度更快、記憶體用量更少。不需要下載或比較任何模型。
+            Voicely 只有一個語言設定。選<strong>「中文和其他語言」</strong>時，兩個模型分工：錄音時千問轉全部內容，包括同一句裡的中英夾雜；按下停止後，Voicely 找出連續講英文（或其他歐洲語言）好幾分鐘的段落，交給英文更準的 Parakeet Ultra 重轉，其他部分保留千問的文字。整段都是英文的錄音，全部交給 Parakeet Ultra。選<strong>「英文和歐洲語言」</strong>時只用 Parakeet Ultra，速度更快、記憶體用量更少。不需要下載或比較任何模型。
           </p>
           <p>
             下表是兩個 App 用到的模型在 Hugging Face 公開排行榜 <a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard">Open ASR Leaderboard</a> 上的成績。排行榜用同一批錄音、同一套算法評分所有模型。錯誤率是聽錯、漏掉和多出來的字詞所佔的比例，越低越好。

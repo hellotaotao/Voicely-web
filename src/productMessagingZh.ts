@@ -9,7 +9,7 @@ export const voicelyMessagingZhHant: Messaging = {
     eyebrow: 'iPhone、iPad 和 Mac 的會議逐字稿',
     headline: '會議逐字稿，在你的裝置上完成。',
     subheadline:
-      'Voicely 邊錄邊轉，按下停止後幾秒就完成。語音模型隨 App 安裝，錄音不會被上傳到任何地方轉寫。',
+      'Voicely 邊錄邊轉，按下停止後幾秒就完成。語音模型在你的裝置上執行，錄音不會被上傳到任何地方轉寫。',
   },
   facts: ['免費', '不用帳號', '離線也能轉寫', '多種語言，中英夾雜也行'],
   features: [
@@ -75,7 +75,7 @@ export const voicelyMessagingZhHant: Messaging = {
     'Parakeet Ultra（以 NVIDIA Parakeet TDT 0.6B v3 為基礎）處理英文和其他 24 種歐洲語言的段落',
     'Nemotron 3 說話者辨識，錄音時就標出是誰在說話',
     '語音活動偵測：跳過靜音，在停頓處切分錄音',
-    '三個模型都隨 App 安裝，裝好後不用再下載任何東西',
+    'Mac 版三個模型都隨 App 安裝。iPhone 和 iPad 上（iOS / iPadOS 26 或更新版本），Parakeet Ultra（約 560 MB）會在安裝 App 時透過 Wi-Fi 自動下載；下載完成前，以及在 iOS 18 上，全部由千問轉寫',
   ],
   requirements: [
     'iOS / iPadOS 18 或更新版本的 iPhone 或 iPad',
@@ -91,7 +91,7 @@ export const voicelyMessagingZhHans: Messaging = {
     eyebrow: 'iPhone、iPad 和 Mac 上的会议录音转文字',
     headline: '会议文字稿，在你的设备上完成。',
     subheadline:
-      'Voicely 边录边转，按下停止后几秒就完成。语音模型随 App 安装，录音不会被上传到任何地方转写。',
+      'Voicely 边录边转，按下停止后几秒就完成。语音模型在你的设备上运行，录音不会被上传到任何地方转写。',
   },
   facts: ['免费', '无需账号', '离线也能转写', '多种语言，中英夹杂也行'],
   features: [
@@ -157,7 +157,7 @@ export const voicelyMessagingZhHans: Messaging = {
     'Parakeet Ultra（基于 NVIDIA Parakeet TDT 0.6B v3）处理英语和其他 24 种欧洲语言的段落',
     'Nemotron 3 说话人识别，录音时就标出是谁在说话',
     '语音活动检测：跳过静音，在停顿处切分录音',
-    '三个模型都随 App 安装，装好后不用再下载任何东西',
+    'Mac 版三个模型都随 App 安装。iPhone 和 iPad 上（iOS / iPadOS 26 或更新版本），Parakeet Ultra（约 560 MB）会在安装 App 时通过 Wi-Fi 自动下载；下载完成前，以及在 iOS 18 上，全部由千问转写',
   ],
   requirements: [
     'iOS / iPadOS 18 或更新版本的 iPhone 或 iPad',
