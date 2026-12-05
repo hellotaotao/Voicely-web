@@ -38,6 +38,11 @@ const iconLinks = [
   '<link rel="manifest" href="/site.webmanifest" />',
 ]
 
+// Safari renders its own App Store entry; this adds no scripts or trackers.
+const appStoreBanner = '<meta name="apple-itunes-app" content="app-id=6746871154" />'
+const promotesApp = (base) =>
+  base === '' || base.startsWith('guides/') || base.startsWith('compare/')
+
 const urlFor = (language, base) => `${origin}/${language.prefix}${base}`.replace(/\/$/, base === '' ? '/' : '')
 
 const pages = new Map()
@@ -71,7 +76,12 @@ for (const [base, versions] of [...pages].sort(([a], [b]) => a.localeCompare(b))
     let html = await readFile(file, 'utf8')
     html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, '')
     html = html.replace(/\s*<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g, '')
-    html = html.replace('</head>', `    ${[...iconLinks, ...alternates].join('\n    ')}\n  </head>`)
+    if (promotesApp(base)) {
+      html = html.replace(/\s*<meta name="apple-itunes-app"[^>]*>/g, '')
+    }
+    const headExtras = [...iconLinks, ...alternates]
+    if (promotesApp(base)) headExtras.push(appStoreBanner)
+    html = html.replace('</head>', `    ${headExtras.join('\n    ')}\n  </head>`)
     if (!html.includes('class="lang-switch"')) {
       const links = languages.map((other) =>
         other === language
